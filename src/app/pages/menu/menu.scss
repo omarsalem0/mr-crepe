@@ -1,6 +1,6 @@
 .sticky-category-bar {
   position: sticky;
-  top: 80px;
+  top: 72px;
   z-index: 1020;
   height: 64px;
   display: flex;
@@ -10,6 +10,8 @@
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-color);
   transition: background-color 0.25s ease, border-color 0.25s ease;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 :host-context([data-theme="dark"]),
@@ -32,6 +34,8 @@
   scroll-padding: 0 1rem;
   flex: 1 1 auto;
   min-width: 0;
+  max-width: 100%;
+  overscroll-behavior-x: contain;
 
   &::-webkit-scrollbar {
     display: none !important;
@@ -119,6 +123,7 @@
   max-width: 1220px;
   margin: 0 auto;
   padding: 0 1rem;
+  overflow-x: clip;
 
   @media (min-width: 768px) {
     padding: 0 1.5rem;
@@ -131,6 +136,7 @@
   border-radius: 36px 36px 24px 24px;
   box-shadow: var(--shadow-canvas-container);
   padding: 2.25rem 1.25rem;
+  overflow-x: clip;
   transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 
   @media (min-width: 768px) {
