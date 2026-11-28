@@ -7,17 +7,8 @@
       class="food-img w-100 h-100 object-fit-cover"
       loading="lazy"
     />
-    
-    <!-- Top-Right / Top-Left Badges (Matching reference) -->
-    @if (item.badge || item.isPopular) {
-      <div class="card-badge-top-start position-absolute top-0 start-0 m-2.5">
-        <span class="badge-tag">
-          {{ item.badge || 'الأكثر مبيعاً' }}
-        </span>
-      </div>
-    }
 
-    <!-- Quick Favorite / Wishlist Heart Icon (Matching reference top-right) -->
+    <!-- Quick Favorite / Wishlist Heart Icon (Top-right) -->
     <button
       type="button"
       class="btn-favorite-circle position-absolute top-0 end-0 m-2.5"
@@ -73,19 +64,19 @@
         }
       </div>
 
-      <!-- Full-Width "Add to Cart" Button (Matching reference) -->
+      <!-- Signature Yellow Pill Button Matching Reference Screenshot -->
       <button
         type="button"
-        class="btn btn-add-cart w-100 py-2.5 rounded-3 fw-bold font-heading d-flex align-items-center justify-content-center gap-2 shadow-xs"
+        class="btn btn-card-add-pill w-100 py-2.5 rounded-pill fw-black font-heading d-flex align-items-center justify-content-center gap-2"
         [class.btn-just-added]="isJustAdded()"
         (click)="onQuickAdd($event)"
       >
         @if (isJustAdded()) {
           <i class="bi bi-check-lg fs-5"></i>
-          <span>تمت الإضافة بالسلة!</span>
+          <span>تمت الإضافة!</span>
         } @else {
-          <i class="bi bi-bag-plus fs-5"></i>
-          <span>{{ item.sizes ? 'تخصيص الصنف' : 'أضف للسلة' }}</span>
+          <i class="bi bi-plus-lg fs-5"></i>
+          <span>أضف للسلة</span>
         }
       </button>
     </div>

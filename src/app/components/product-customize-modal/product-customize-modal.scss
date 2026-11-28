@@ -1,8 +1,8 @@
 .modal-backdrop-custom {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.82) !important;
-  backdrop-filter: blur(8px);
+  background-color: rgba(0, 0, 0, 0.72) !important;
+  backdrop-filter: blur(6px);
   z-index: 1080;
   display: flex;
   align-items: center;
@@ -13,14 +13,9 @@
 
 .modal-dialog-custom {
   width: 100%;
-  max-width: 540px;
-  max-height: 90vh;
-  display: flex;
-  flex-direction: column;
+  max-width: 480px;
   position: relative;
   z-index: 1081;
-  background-color: var(--bg-card) !important;
-  border-radius: 1rem;
 }
 
 .modal-content-custom {
@@ -29,41 +24,156 @@
   flex-direction: column;
   background-color: var(--bg-card) !important;
   color: var(--text-primary) !important;
-  opacity: 1 !important;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5) !important;
   border: 1px solid var(--border-color);
 }
 
-.modal-options-body {
+.sheet-drag-handle {
+  width: 44px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: var(--border-color);
+  opacity: 0.8;
+}
+
+.sheet-header, .sheet-footer {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.sheet-body {
   overflow-y: auto;
   flex: 1;
   background-color: var(--bg-card) !important;
-  color: var(--text-primary) !important;
 }
 
-.modal-options-footer {
-  background-color: var(--bg-card-inner) !important;
-  border-color: var(--border-color) !important;
+.btn-close-sheet {
+  background: var(--bg-card-inner);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+
+  &:hover {
+    background-color: var(--brand-yellow);
+    color: #171717;
+    border-color: var(--brand-yellow);
+  }
 }
 
-.size-option-card, .crust-option-btn, .extra-option-btn {
-  background-color: var(--bg-card-inner) !important;
-  border-color: var(--border-color) !important;
-  color: var(--text-primary) !important;
+/* 1. Size Pill Cards (Matching NestBurger) */
+.nest-size-card {
+  background-color: var(--bg-card-inner);
+  border: 1.5px solid var(--border-color) !important;
+  color: var(--text-primary);
   transition: all 0.2s ease;
 
-  span {
-    color: var(--text-primary) !important;
+  .size-letter {
+    letter-spacing: 0.04em;
+  }
+
+  .size-price {
+    font-size: 1.1rem;
+    color: var(--text-primary);
   }
 
   &:hover {
     border-color: var(--brand-yellow) !important;
-    background-color: rgba(250, 204, 21, 0.08) !important;
   }
 
   &.active {
+    background-color: #FFF9E6 !important;
     border-color: var(--brand-yellow) !important;
-    background-color: rgba(250, 204, 21, 0.15) !important;
+    box-shadow: 0 2px 8px rgba(250, 204, 21, 0.25);
+
+    .size-price {
+      color: #9A6700;
+    }
+    .size-letter {
+      color: #171717;
+      font-weight: 800;
+    }
+  }
+}
+
+:host-context([data-theme="dark"]) .nest-size-card.active,
+:host-context([data-bs-theme="dark"]) .nest-size-card.active,
+.dark-theme .nest-size-card.active {
+  background-color: #242018 !important;
+  border-color: var(--brand-yellow) !important;
+
+  .size-price {
+    color: var(--brand-yellow);
+  }
+  .size-letter {
+    color: #F7F3EA;
+  }
+}
+
+/* 2. Combo Box */
+.nest-combo-box {
+  background-color: var(--bg-card-inner);
+  border: 1.5px solid var(--border-color) !important;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: var(--brand-yellow) !important;
+  }
+
+  &.active {
+    background-color: #FFF9E6 !important;
+    border-color: var(--brand-yellow) !important;
+  }
+}
+
+:host-context([data-theme="dark"]) .nest-combo-box.active,
+:host-context([data-bs-theme="dark"]) .nest-combo-box.active,
+.dark-theme .nest-combo-box.active {
+  background-color: #242018 !important;
+  border-color: var(--brand-yellow) !important;
+}
+
+.nest-radio-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  background-color: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.checked {
+    border-color: var(--brand-yellow);
+    background-color: var(--brand-yellow);
+  }
+
+  .nest-radio-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #171717;
+  }
+}
+
+/* 3. Option Pills */
+.nest-option-pill {
+  background-color: var(--bg-card-inner);
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+
+  &.active {
+    border-color: var(--brand-yellow) !important;
+    background-color: rgba(250, 204, 21, 0.12) !important;
 
     i {
       color: #ca8a04;
@@ -71,77 +181,89 @@
   }
 }
 
-.modal-image-header {
-  height: 220px;
-  background-color: #171717;
+/* 4. Accordion */
+.nest-accordion-wrapper {
+  background-color: var(--bg-card-inner);
+  border-color: var(--border-color) !important;
 }
 
-.modal-image-gradient {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.1) 40%, rgba(23, 23, 23, 0.95) 100%);
-  pointer-events: none;
-}
+.nest-extra-item {
+  background-color: var(--bg-card);
+  border-color: var(--border-color) !important;
+  color: var(--text-primary);
 
-.btn-close-modal {
-  background: rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #fff;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s;
-  z-index: 10;
-
-  &:hover {
-    background-color: var(--brand-yellow);
-    color: var(--brand-black);
-    border-color: var(--brand-yellow);
+  &.active {
+    border-color: var(--brand-yellow) !important;
+    background-color: rgba(250, 204, 21, 0.12) !important;
+    i { color: #ca8a04; }
   }
 }
 
-.modal-item-title {
-  font-size: 1.4rem;
-  letter-spacing: -0.02em;
-}
+/* 5. Stepper (Matching NestBurger) */
+.nest-stepper-box {
+  background-color: var(--bg-card-inner);
+  border: 1px solid var(--border-color);
 
-.modal-item-arabic {
-  font-size: 0.9rem;
-  direction: rtl;
-  text-align: right;
-}
-
-.modal-stepper {
-  .stepper-action-btn {
+  .btn-step {
     background: transparent;
     border: none;
     width: 32px;
     height: 32px;
-    border-radius: 50%;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--text-primary);
     transition: all 0.15s;
 
     &:hover:not(:disabled) {
       background-color: var(--brand-yellow);
-      color: var(--brand-black);
+      color: #171717;
     }
 
     &:disabled {
-      opacity: 0.35;
+      opacity: 0.3;
       cursor: not-allowed;
     }
   }
+
+  .step-value {
+    min-width: 24px;
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+  }
 }
 
-.text-xs { font-size: 0.8125rem; }
-.text-2xs { font-size: 0.7rem; }
-.text-sm { font-size: 0.875rem; }
-.shadow-xs { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
+/* Mobile Bottom Sheet Styles (Under 576px, matching NestBurger reference image) */
+@media (max-width: 575.98px) {
+  .modal-backdrop-custom {
+    align-items: flex-end !important;
+    padding: 0 !important;
+  }
+
+  .modal-dialog-custom {
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .modal-content-custom {
+    border-radius: 28px 28px 0 0 !important;
+    max-height: 85vh !important;
+    animation: slideUpSheet 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+}
+
+@keyframes slideUpSheet {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
 
 @keyframes fadeIn {
   from { opacity: 0; }

@@ -17,6 +17,8 @@ export class ProductCustomizeModalComponent {
   readonly selectedCrust = signal<string>('');
   readonly selectedExtras = signal<{ name: string; price: number }[]>([]);
   readonly quantity = signal<number>(1);
+  readonly isCombo = signal<boolean>(false);
+  readonly isExtrasOpen = signal<boolean>(false);
 
   constructor() {
     effect(() => {
@@ -36,6 +38,8 @@ export class ProductCustomizeModalComponent {
 
         this.selectedExtras.set([]);
         this.quantity.set(1);
+        this.isCombo.set(false);
+        this.isExtrasOpen.set(false);
       }
     });
   }
@@ -50,6 +54,14 @@ export class ProductCustomizeModalComponent {
 
   selectCrust(crust: string): void {
     this.selectedCrust.set(crust);
+  }
+
+  toggleCombo(): void {
+    this.isCombo.update((v) => !v);
+  }
+
+  toggleExtrasAccordion(): void {
+    this.isExtrasOpen.update((v) => !v);
   }
 
   toggleExtra(extra: { name: string; price: number }): void {
@@ -88,6 +100,10 @@ export class ProductCustomizeModalComponent {
       }
     }
 
+    if (this.isCombo()) {
+      base += 25; // Combo meal addon
+    }
+
     if (this.selectedCrust() && this.selectedCrust().includes('+5')) {
       base += 5;
     }
@@ -104,11 +120,16 @@ export class ProductCustomizeModalComponent {
     const item = this.currentItem;
     if (!item) return;
 
+    const extras = [...this.selectedExtras()];
+    if (this.isCombo()) {
+      extras.push({ name: 'كومبو (بطاطس + كولا)', price: 25 });
+    }
+
     this.cartService.addToCart(
       item,
       this.selectedSize() || undefined,
       this.selectedCrust() || undefined,
-      this.selectedExtras(),
+      extras,
       this.quantity()
     );
 
