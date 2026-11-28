@@ -1,0 +1,42 @@
+.contact-page {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background-color 0.3s ease;
+}
+
+.icon-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.branch-card {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+  transition: all 0.25s ease;
+
+  &:hover {
+    border-color: var(--brand-yellow) !important;
+    transform: translateY(-3px);
+  }
+}
+
+.form-control-dark {
+  background-color: #262626;
+  border: 1px solid #3f3f46;
+  color: #FFFFFF;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+
+  &:focus {
+    background-color: #1f1f1f;
+    border-color: var(--brand-yellow);
+    box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.25);
+    color: #FFFFFF;
+  }
+}

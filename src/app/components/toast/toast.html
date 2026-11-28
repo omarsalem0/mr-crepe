@@ -1,0 +1,16 @@
+@if (cartService.toast(); as toast) {
+  <div class="toast-floating-container">
+    <div class="toast-card d-flex align-items-center gap-3 p-3 rounded-4 shadow-2xl">
+      <div class="toast-icon-box">
+        <i class="bi" [class]="toast.icon || 'bi-check-circle-fill'"></i>
+      </div>
+      <div class="flex-grow-1 min-w-0">
+        <div class="fw-bold font-heading text-sm toast-title mb-0">{{ toast.title }}</div>
+        <div class="text-xs text-muted text-truncate">{{ toast.message }}</div>
+      </div>
+      <button type="button" class="btn-toast-close" (click)="dismiss()" aria-label="Dismiss notification">
+        <i class="bi bi-x"></i>
+      </button>
+    </div>
+  </div>
+}

@@ -1,0 +1,27 @@
+.offers-header {
+  background-image: radial-gradient(circle at 20% 50%, rgba(250, 204, 21, 0.08) 0%, transparent 60%);
+}
+
+.coupon-card {
+  border-left: 4px solid var(--brand-yellow) !important;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.combo-image-col {
+  width: 100%;
+  min-height: 200px;
+  position: relative;
+
+  @media (min-width: 576px) {
+    width: 200px;
+    min-width: 200px;
+  }
+}
+
+.text-xs { font-size: 0.8125rem; }
+.text-2xs { font-size: 0.7rem; }
+.text-sm { font-size: 0.875rem; }

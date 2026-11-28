@@ -1,0 +1,222 @@
+/* Bootstrap Icons */
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+/* Bootstrap Core */
+@import 'bootstrap/scss/bootstrap';
+
+:root {
+  --brand-yellow: #FACC15;
+  --brand-yellow-hover: #EAB308;
+  --brand-yellow-light: rgba(250, 204, 21, 0.15);
+  --brand-black: #171717;
+  --brand-black-light: #262626;
+  --brand-white: #FFFFFF;
+  --brand-gray: #737373;
+
+  /* Theme variables - Light Mode (Mr. Crepe Brand Palette) */
+  --bg-primary: #FAF7F2;
+  --bg-card: #FFFFFF;
+  --bg-card-inner: #F8F5EE;
+  --bg-header: rgba(250, 247, 242, 0.94);
+  --bg-subtle: #F1ECE1;
+  --text-primary: #1C1913;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+  --border-color: #E6DFD3;
+  --border-card: #FACC15;
+  --pill-bg: #FAF7F2;
+  --pill-border: #E6DFD3;
+  --pill-text: #1C1913;
+  --pill-active-bg: #FACC15;
+  --pill-active-text: #141414;
+
+  /* Boxed Canvas Container Variables (Matching NestBurger reference) */
+  --bg-canvas-container: #FFF9E8;
+  --border-canvas-container: #EDE3CD;
+  --shadow-canvas-container: 0 10px 40px rgba(0, 0, 0, 0.04);
+
+  --font-arabic: 'Cairo', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Cairo', 'Outfit', sans-serif;
+}
+
+.dark-theme, [data-theme="dark"], [data-bs-theme="dark"] {
+  /* Mr. Crepe Dark Mode Palette */
+  --bg-primary: #131211;
+  --bg-card: #1A1815;
+  --bg-card-inner: #201E1B;
+  --bg-header: rgba(19, 18, 17, 0.94);
+  --bg-subtle: #24221F;
+  --text-primary: #F7F3EA;
+  --text-secondary: #D4D0C5;
+  --text-muted: #A39E93;
+  --border-color: #2E2A24;
+  --border-card: #FACC15;
+  --pill-bg: #1A1815;
+  --pill-border: #332F28;
+  --pill-text: #F7F3EA;
+  --pill-active-bg: #FACC15;
+  --pill-active-text: #141414;
+
+  --bg-canvas-container: #181613;
+  --border-canvas-container: #2A2620;
+  --shadow-canvas-container: 0 12px 40px rgba(0, 0, 0, 0.5);
+
+  /* Global dark mode text contrast overrides */
+  color: #F7F3EA;
+  background-color: #131211;
+
+  .text-muted {
+    color: #A39E93 !important;
+  }
+  .text-secondary {
+    color: #D4D0C5 !important;
+  }
+  .text-dark, .text-black {
+    color: #F7F3EA !important;
+  }
+
+  .bg-light {
+    background-color: var(--bg-card-inner) !important;
+  }
+
+  .bg-white {
+    background-color: var(--bg-card) !important;
+  }
+}
+
+body {
+  font-family: var(--font-arabic);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  direction: rtl;
+  text-align: right;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-yellow);
+}
+
+/* Custom Global Utilities */
+.bg-brand-yellow {
+  background-color: var(--brand-yellow) !important;
+}
+
+.text-brand-yellow {
+  color: var(--brand-yellow) !important;
+}
+
+.bg-brand-black {
+  background-color: var(--brand-black) !important;
+}
+
+.text-brand-black {
+  color: var(--brand-black) !important;
+}
+
+.border-brand-yellow {
+  border-color: var(--brand-yellow) !important;
+}
+
+.btn-brand-yellow {
+  background-color: var(--brand-yellow);
+  color: #141414;
+  border: 1px solid #EAB308;
+  font-weight: 800;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(250, 204, 21, 0.35);
+
+  &:hover, &:focus {
+    background-color: #fde047;
+    border-color: var(--brand-yellow);
+    color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(250, 204, 21, 0.45);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.btn-brand-dark {
+  background-color: #171717;
+  color: #FFFFFF;
+  border: 1px solid #333333;
+  font-weight: 700;
+  transition: all 0.2s ease;
+
+  &:hover, &:focus {
+    background-color: #262626;
+    border-color: var(--brand-yellow);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+  }
+}
+
+.badge-brand-yellow {
+  background-color: var(--brand-yellow);
+  color: #141414;
+  font-weight: 800;
+  padding: 0.35em 0.75em;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+}
+
+.badge-brand-black {
+  background-color: var(--brand-black);
+  color: #FFFFFF;
+  font-weight: 700;
+  padding: 0.35em 0.75em;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  border: 1px solid #333333;
+}
+
+.font-heading {
+  font-family: var(--font-heading) !important;
+}
+
+.fw-black {
+  font-weight: 900 !important;
+}
+
+.text-2xs {
+  font-size: 0.65rem;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+}
+
+.shadow-xs {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.shadow-xl {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.shadow-2xl {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}

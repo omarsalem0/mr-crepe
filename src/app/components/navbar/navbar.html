@@ -1,0 +1,107 @@
+<!-- Main Fixed Header (80px height) -->
+<header class="main-header" [class.header-scrolled]="isScrolled()">
+  <div class="header-container container-fluid px-3 px-md-5 h-100">
+    <div class="d-flex align-items-center justify-content-between h-100 position-relative">
+      
+      <!-- Right: Brand Logo (Square Yellow Badge + Text) -->
+      <a routerLink="/" (click)="closeMobileMenu()" class="navbar-brand d-flex align-items-center gap-2 text-decoration-none">
+        <div class="brand-square-badge">
+          <span class="badge-text-top">MR</span>
+          <span class="badge-text-bottom">CREPE</span>
+        </div>
+        <div class="d-flex flex-column text-start brand-text-group">
+          <div class="d-flex align-items-baseline gap-1">
+            <span class="brand-title">MR. CREPE</span>
+            <span class="brand-arabic-title">مستر كريب</span>
+          </div>
+          <span class="brand-tagline">بيتزا • كريب • جنزور</span>
+        </div>
+      </a>
+
+      <!-- Center: Navigation Links (Absolutely Centered on Desktop) -->
+      <nav class="header-nav-center d-none d-md-flex align-items-center">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="header-nav-link">
+          المنيو
+        </a>
+        <a routerLink="/contact" routerLinkActive="active" class="header-nav-link">
+          زورونا
+        </a>
+      </nav>
+
+      <!-- Left: Action Controls (In RTL order: Search -> Dark Toggle -> WhatsApp -> Branch Pill) -->
+      <div class="d-flex align-items-center gap-2 gap-sm-3">
+        <!-- Search Button -->
+        <button
+          type="button"
+          class="btn-icon-circle"
+          (click)="goToSearch()"
+          title="بحث في المنيو"
+          aria-label="بحث في المنيو"
+        >
+          <i class="bi bi-search"></i>
+        </button>
+
+        <!-- Dark / Light Mode Toggle Button -->
+        <button
+          type="button"
+          class="btn-icon-circle"
+          (click)="toggleTheme()"
+          [title]="themeService.isDarkMode() ? 'الوضع النهاري' : 'الوضع الليلي'"
+          [attr.aria-label]="themeService.isDarkMode() ? 'الوضع النهاري' : 'الوضع الليلي'"
+        >
+          @if (themeService.isDarkMode()) {
+            <i class="bi bi-sun-fill text-warning"></i>
+          } @else {
+            <i class="bi bi-moon"></i>
+          }
+        </button>
+
+        <!-- WhatsApp Button -->
+        <a
+          href="https://wa.me/201030592974"
+          target="_blank"
+          class="btn-icon-circle btn-whatsapp text-decoration-none"
+          title="تواصل واتساب"
+          aria-label="تواصل واتساب"
+        >
+          <i class="bi bi-whatsapp"></i>
+        </a>
+
+        <!-- Branch Pill Button (Yellow Pill) -->
+        <a routerLink="/contact" class="btn-branch-pill d-none d-sm-inline-flex align-items-center gap-2">
+          <i class="bi bi-geo-alt-fill"></i>
+          <span>فرع جنزور</span>
+        </a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button
+          type="button"
+          class="btn-icon-circle d-md-none"
+          (click)="toggleMobileMenu()"
+          aria-label="القائمة"
+        >
+          <i class="bi" [class.bi-list]="!isMobileMenuOpen" [class.bi-x-lg]="isMobileMenuOpen"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Menu -->
+  @if (isMobileMenuOpen) {
+    <div class="mobile-menu-drawer p-4 border-top animate-fade-in d-md-none">
+      <div class="d-flex flex-column gap-3">
+        <a routerLink="/contact" (click)="closeMobileMenu()" class="btn-branch-pill d-flex align-items-center justify-content-center gap-2 mb-2">
+          <i class="bi bi-geo-alt-fill"></i>
+          <span>فرع جنزور - شارع حسيب</span>
+        </a>
+        <a routerLink="/" (click)="closeMobileMenu()" class="mobile-nav-link">
+          <i class="bi bi-journal-text ms-2 text-warning"></i> قائمة الطعام (المنيو)
+        </a>
+        <a routerLink="/contact" (click)="closeMobileMenu()" class="mobile-nav-link">
+          <i class="bi bi-geo-alt ms-2 text-warning"></i> زورونا (العنوان والفرع)
+        </a>
+      </div>
+    </div>
+  }
+</header>

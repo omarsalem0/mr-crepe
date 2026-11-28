@@ -1,0 +1,169 @@
+@if (cartService.customizingItem(); as current) {
+  <div class="modal-backdrop-custom" (click)="closeModal()">
+    <div class="modal-dialog-custom" (click)="$event.stopPropagation()">
+      <div class="modal-content-custom bg-white rounded-4 overflow-hidden shadow-2xl">
+        <!-- Modal Header Image -->
+        <div class="modal-image-header position-relative">
+          <img
+            [src]="current.imageUrl"
+            [alt]="current.name"
+            class="w-100 h-100 object-fit-cover"
+          />
+          <div class="modal-image-gradient"></div>
+          
+          <!-- Close Button -->
+          <button
+            type="button"
+            class="btn-close-modal position-absolute top-0 end-0 m-3"
+            (click)="closeModal()"
+            aria-label="إغلاق"
+          >
+            <i class="bi bi-x-lg"></i>
+          </button>
+
+          <!-- Floating Badges -->
+          <div class="position-absolute bottom-0 start-0 m-3 m-sm-4 text-white">
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <span class="badge badge-brand-yellow">{{ current.categoryLabel }}</span>
+              @if (current.badge) {
+                <span class="badge bg-dark text-warning border border-warning">{{ current.badge }}</span>
+              }
+            </div>
+            <h3 class="modal-item-title fw-bold font-heading mb-0 text-white">{{ current.name }}</h3>
+            @if (current.arabicName) {
+              <div class="modal-item-arabic text-warning fw-semibold font-monospace">{{ current.arabicName }}</div>
+            }
+          </div>
+        </div>
+
+        <!-- Modal Body Options -->
+        <div class="modal-options-body p-3 p-sm-4">
+          <p class="text-muted text-sm mb-4">{{ current.description }}</p>
+
+          <!-- 1. Size Selection (if available) -->
+          @if (current.sizes && current.sizes.length > 0) {
+            <div class="options-group mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <label class="fw-bold font-heading text-black text-sm">
+                  ١. اختر الحجم المناسب
+                </label>
+                <span class="badge bg-dark text-warning text-2xs">مطلوب</span>
+              </div>
+              <div class="row g-2">
+                @for (size of current.sizes; track size.name) {
+                  <div class="col-12 col-sm-4">
+                    <button
+                      type="button"
+                      class="size-option-card w-100 p-2 p-sm-3 rounded-3 text-start border d-flex flex-column justify-content-between"
+                      [class.active]="selectedSize() === size.name"
+                      (click)="selectSize(size.name)"
+                    >
+                      <div class="d-flex justify-content-between align-items-center w-100 mb-1">
+                        <span class="fw-bold text-sm text-black">{{ size.name }}</span>
+                        <i class="bi" [class.bi-check-circle-fill]="selectedSize() === size.name" [class.bi-circle]="selectedSize() !== size.name"></i>
+                      </div>
+                      <span class="text-2xs text-muted mb-2">{{ size.label }}</span>
+                      <span class="fw-bold text-xs text-black">
+                        {{ size.price }} ج.م
+                      </span>
+                    </button>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+
+          <!-- 2. Crust / Presentation Selection (if crepe) -->
+          @if (current.crustOptions && current.crustOptions.length > 0) {
+            <div class="options-group mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <label class="fw-bold font-heading text-black text-sm">
+                  ٢. طريقة تقديم الكريب
+                </label>
+                <span class="badge bg-light text-muted text-2xs border">اختر نوعاً واحداً</span>
+              </div>
+              <div class="d-flex flex-column gap-2">
+                @for (crust of current.crustOptions; track crust) {
+                  <button
+                    type="button"
+                    class="crust-option-btn w-100 p-3 rounded-3 text-start border d-flex justify-content-between align-items-center"
+                    [class.active]="selectedCrust() === crust"
+                    (click)="selectCrust(crust)"
+                  >
+                    <span class="fw-semibold text-sm text-black">{{ crust }}</span>
+                    <i class="bi" [class.bi-check-circle-fill]="selectedCrust() === crust" [class.bi-circle]="selectedCrust() !== crust"></i>
+                  </button>
+                }
+              </div>
+            </div>
+          }
+
+          <!-- 3. Add-ons / Extras (From Mr Crepe Menu) -->
+          @if (current.availableExtras && current.availableExtras.length > 0) {
+            <div class="options-group mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <label class="fw-bold font-heading text-black text-sm">
+                  ٣. إضافات مستر كريب (حسب المنيو)
+                </label>
+                <span class="text-2xs text-muted">اختياري</span>
+              </div>
+              <div class="d-flex flex-column gap-2">
+                @for (extra of current.availableExtras; track extra.name) {
+                  <button
+                    type="button"
+                    class="extra-option-btn w-100 p-2 px-3 rounded-3 text-start border d-flex justify-content-between align-items-center"
+                    [class.active]="isExtraSelected(extra.name)"
+                    (click)="toggleExtra(extra)"
+                  >
+                    <div class="d-flex align-items-center gap-2">
+                      <i class="bi" [class.bi-check-square-fill]="isExtraSelected(extra.name)" [class.bi-square]="!isExtraSelected(extra.name)"></i>
+                      <span class="text-sm fw-medium text-black">{{ extra.name }}</span>
+                    </div>
+                    <span class="fw-bold text-xs text-black">+{{ extra.price }} ج.م</span>
+                  </button>
+                }
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Modal Footer: Stepper & Add Button -->
+        <div class="modal-options-footer p-3 p-sm-4 border-top bg-light d-flex align-items-center justify-content-between gap-3">
+          <!-- Quantity Stepper -->
+          <div class="modal-stepper d-flex align-items-center rounded-pill bg-white border p-1 shadow-xs">
+            <button
+              type="button"
+              class="stepper-action-btn"
+              (click)="decreaseQty()"
+              [disabled]="quantity() <= 1"
+              aria-label="تقليل الكمية"
+            >
+              <i class="bi bi-dash"></i>
+            </button>
+            <span class="stepper-value px-3 fw-bold font-heading">{{ quantity() }}</span>
+            <button
+              type="button"
+              class="stepper-action-btn"
+              (click)="increaseQty()"
+              aria-label="زيادة الكمية"
+            >
+              <i class="bi bi-plus"></i>
+            </button>
+          </div>
+
+          <!-- Add CTA -->
+          <button
+            type="button"
+            class="btn btn-brand-yellow flex-grow-1 py-3 px-4 d-flex justify-content-between align-items-center font-heading fw-bold shadow"
+            (click)="addToCart()"
+          >
+            <span><i class="bi bi-cart-plus-fill ms-2"></i> أضف إلى سلة الطلب</span>
+            <span class="badge bg-black text-warning fs-6 px-3 py-1">
+              {{ calculateGrandTotal() }} ج.م
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,258 @@
+<!-- Sticky Categories Navigation Bar (Matching NestBurger Reference) -->
+<nav class="sticky-category-bar" aria-label="أقسام قائمة الطعام">
+  <div class="menu-canvas-wrapper w-100">
+    <div class="d-flex align-items-center justify-content-between gap-3">
+      <!-- Scrollable Category Pills -->
+      <div class="category-pills-scroll-container">
+        @for (cat of categoryNavList; track cat.id) {
+          <button
+            type="button"
+            [id]="'pill-' + cat.id"
+            class="category-nav-pill"
+            [class.active]="activeCategory() === cat.id"
+            (click)="scrollToCategory(cat.id)"
+          >
+            {{ cat.name }}
+          </button>
+        }
+      </div>
+
+      <!-- Quick Search Bar (extra large screens) -->
+      <div class="search-compact-wrapper d-none d-xl-block">
+        <div class="input-group input-group-sm">
+          <span class="input-group-text bg-theme-input border-end-0">
+            <i class="bi bi-search text-muted"></i>
+          </span>
+          <input
+            type="text"
+            class="form-control form-control-sm bg-theme-input border-start-0"
+            placeholder="بحث في الأصناف..."
+            [ngModel]="searchQuery()"
+            (ngModelChange)="searchQuery.set($event)"
+          />
+          @if (searchQuery()) {
+            <button class="btn btn-sm btn-outline-secondary" type="button" (click)="searchQuery.set('')">
+              <i class="bi bi-x"></i>
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Menu Content Container -->
+<main class="menu-page-main py-4">
+  <div class="menu-canvas-wrapper">
+    
+    <!-- Mobile Search Bar -->
+    <div class="d-lg-none mb-3">
+      <div class="card p-3 rounded-4 border shadow-xs bg-theme-card">
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-search text-muted"></i>
+          <input
+            type="text"
+            class="form-control form-control-sm border-0 bg-transparent shadow-none"
+            placeholder="ابحث عن وجبتك (بيتزا، مهند، كرانشي، سجق...)"
+            [ngModel]="searchQuery()"
+            (ngModelChange)="searchQuery.set($event)"
+          />
+          @if (searchQuery()) {
+            <button class="btn btn-sm text-danger p-0 border-0" (click)="searchQuery.set('')">
+              <i class="bi bi-x-circle-fill"></i>
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Search Filter Alert -->
+    @if (searchQuery()) {
+      <div class="alert alert-warning d-flex justify-content-between align-items-center rounded-4 mb-4">
+        <div>
+          <i class="bi bi-funnel-fill ms-2"></i>
+          نتائج البحث عن: "<strong>{{ searchQuery() }}</strong>" ({{ totalFoundCount() }} صنف)
+        </div>
+        <button type="button" class="btn btn-sm btn-dark" (click)="searchQuery.set('')">
+          إلغاء التصفية
+        </button>
+      </div>
+    }
+
+    <!-- THE BOXED CANVAS CONTAINER (مطابق تماماً لشكل NestBurger في الصورة المرفقة) -->
+    <div class="menu-canvas-container shadow-sm">
+      
+      <!-- 1. OFFERS SECTION (قسم العروض مطابق للصورة المرفقة) -->
+      @if (!searchQuery()) {
+        <section id="category-offers" class="menu-category-section mb-5">
+          
+          <!-- Section Title (✦ SPECIAL OFFERS ✦ & عروض) -->
+          <div class="text-center mb-4 offers-header-block">
+            <div class="special-offers-label mb-1">
+              ✦ SPECIAL OFFERS ✦
+            </div>
+            <h1 class="offers-main-title fw-black font-heading mb-0">
+              عروض
+            </h1>
+          </div>
+
+          <!-- Hero Promo Banner (بوكس النجدة رجع من تاني 240 EGP) -->
+          <div class="hero-promo-banner mb-4 overflow-hidden rounded-4 position-relative border shadow-md">
+            <div class="row g-0 align-items-center">
+              <!-- Content Column -->
+              <div class="col-12 col-md-7 p-4 p-lg-5 order-2 order-md-1 z-2">
+                <span class="badge bg-warning text-dark fw-black px-3 py-1.5 rounded-pill mb-3 banner-top-pill">
+                  {{ heroOffer.badge }}
+                </span>
+                <h2 class="display-6 fw-black font-heading text-white mb-2 hero-banner-title">
+                  {{ heroOffer.name }}
+                </h2>
+                <p class="hero-promo-desc mb-4">
+                  {{ heroOffer.description }}
+                </p>
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                  <div class="d-flex align-items-baseline gap-1">
+                    <span class="fs-1 fw-black text-warning font-monospace">{{ heroOffer.price }}</span>
+                    <span class="fs-6 fw-bold text-white">EGP</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn btn-brand-yellow px-4 py-2.5 fw-black rounded-pill d-flex align-items-center gap-2 shadow"
+                    (click)="addOfferToCart(heroOffer)"
+                  >
+                    <i class="bi bi-plus-lg fs-5"></i>
+                    <span>أضف للسلة</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Image Column with Gradient -->
+              <div class="col-12 col-md-5 order-1 order-md-2 position-relative hero-promo-img-col">
+                <img
+                  [src]="heroOffer.imageUrl"
+                  [alt]="heroOffer.name"
+                  class="hero-promo-img img-fluid w-100 object-fit-cover"
+                  loading="eager"
+                />
+                <div class="hero-promo-gradient-overlay"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Offer Cards Grid (عرض 145 جنيه / عرض 275 جنيه / عرض 275 جنيه) -->
+          <div class="row g-4 mb-4">
+            @for (offer of promoOffers; track offer.id) {
+              <div class="col-12 col-md-4">
+                <div class="offer-card h-100 rounded-4 overflow-hidden border shadow-sm d-flex flex-column">
+                  <!-- Header Price Stripe -->
+                  <div class="offer-card-header p-3 text-center position-relative">
+                    <span class="badge bg-warning text-dark fw-bold rounded-pill px-3 py-1 position-absolute top-0 end-0 m-3 shadow-xs">
+                      {{ offer.badge }}
+                    </span>
+                    <div class="offer-price-block py-2">
+                      <span class="offer-word">عرض</span>
+                      <span class="offer-number font-monospace">{{ offer.price }}</span>
+                      <span class="offer-currency">جنيه</span>
+                    </div>
+                  </div>
+
+                  <!-- Card Image -->
+                  <div class="offer-card-img-wrapper position-relative text-center px-3 pt-2">
+                    <img
+                      [src]="offer.imageUrl"
+                      [alt]="offer.name"
+                      class="offer-card-img img-fluid rounded-3 object-fit-cover"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <!-- Card Body -->
+                  <div class="offer-card-body p-3 text-center flex-grow-1 d-flex flex-column justify-content-between">
+                    <div>
+                      <h4 class="fw-bold font-heading mb-1 text-primary-theme fs-5">
+                        {{ offer.name }}
+                      </h4>
+                      <p class="text-muted small mb-3">
+                        {{ offer.description }}
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      class="btn btn-brand-yellow w-100 py-2.5 fw-black rounded-pill d-flex align-items-center justify-content-center gap-2 shadow-xs"
+                      (click)="addOfferToCart(offer)"
+                    >
+                      <i class="bi bi-plus-lg fs-5"></i>
+                      <span>أضف للسلة</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- 2. REGULAR CATEGORY SECTIONS (أقسام المنيو: البيتزا، كريب الدجاج، كريب اللحوم، إلخ) -->
+      @for (section of categorySections(); track section.id) {
+        <section [id]="'category-' + section.id" class="menu-category-section mb-5 pt-3">
+          
+          <!-- Category Section Header -->
+          <div class="category-header-banner mb-4 pb-3 border-bottom border-theme">
+            <div class="category-breadcrumb-label text-xs font-monospace text-uppercase mb-1">
+              المنيو • THE MENU
+            </div>
+            
+            <div class="d-flex justify-content-between align-items-end flex-wrap gap-2">
+              <div>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="fs-3">{{ section.icon }}</span>
+                  <h2 class="display-6 fw-black font-heading text-primary-theme mb-0">
+                    {{ section.name }}
+                  </h2>
+                </div>
+                <div class="category-subtitle-en text-xs font-monospace text-muted mt-1">
+                  {{ section.enName }} • {{ section.items.length }} ITEMS
+                </div>
+              </div>
+
+              @if (section.legend) {
+                <div class="category-legend-pill">
+                  <i class="bi bi-info-circle text-warning ms-1"></i>
+                  {{ section.legend }}
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Food Cards Grid (2-column layout matching reference screenshot) -->
+          <div class="row g-4">
+            @for (item of section.items; track item.id) {
+              <div class="col-12 col-lg-6">
+                <app-product-card [item]="item"></app-product-card>
+              </div>
+            }
+          </div>
+
+        </section>
+      }
+
+      <!-- Empty Search Results -->
+      @if (totalFoundCount() === 0) {
+        <div class="text-center py-5 rounded-5 border p-5 my-5 bg-theme-card">
+          <div class="icon-circle bg-light text-muted mx-auto mb-3" style="width: 72px; height: 72px; font-size: 2rem;">
+            <i class="bi bi-search"></i>
+          </div>
+          <h3 class="fw-bold font-heading mb-2">لم نعثر على أي صنف مطابق</h3>
+          <p class="text-muted small mb-4">
+            لم نتمكن من إيجاد وجبات تطابق "<strong>{{ searchQuery() }}</strong>".
+          </p>
+          <button type="button" class="btn btn-brand-yellow fw-bold px-4 py-2 rounded-pill" (click)="showAllSections()">
+            عرض جميع الأصناف
+          </button>
+        </div>
+      }
+
+    </div>
+  </div>
+</main>

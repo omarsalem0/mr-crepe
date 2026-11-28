@@ -1,0 +1,76 @@
+<div class="nest-product-card card h-100 position-relative" (click)="openCustomize()">
+  <!-- Top Bestseller Badge (matching NestBurger reference screenshot) -->
+  @if (item.badge || item.isPopular) {
+    <div class="card-bestseller-badge">
+      <span class="badge-pill-yellow">★ {{ item.badge || 'الأكثر مبيعاً' }}</span>
+    </div>
+  }
+
+  <div class="card-horizontal-layout d-flex align-items-stretch justify-content-between h-100">
+    <!-- Content Column: Titles, Prices, Description, Corner Button -->
+    <div class="card-content-col d-flex flex-column justify-content-between p-3 p-sm-4 flex-grow-1">
+      <div>
+        <!-- English Name (Bold Uppercase) & Arabic Name -->
+        <h3 class="card-item-title-en mb-1">{{ item.arabicName || item.name }}</h3>
+        <div class="card-item-title-ar mb-2">{{ item.name }}</div>
+
+        <!-- Sizes & Prices Row (Matching NestBurger reference M - L : الأسعار بالجنيه) -->
+        <div class="pricing-container mb-2">
+          @if (item.sizes && item.sizes.length > 0) {
+            <div class="sizes-pricing-row d-inline-flex align-items-center gap-3">
+              @for (s of item.sizes; track s.name; let last = $last) {
+                <div class="size-price-item text-center">
+                  <div class="price-num">{{ s.price }}<span class="currency">LE</span></div>
+                  <div class="size-letter">{{ s.name }}</div>
+                </div>
+                @if (!last) {
+                  <div class="size-divider">|</div>
+                }
+              }
+            </div>
+          } @else {
+            <div class="single-price-badge">
+              <span class="price-num">{{ item.price }}</span>
+              <span class="currency ms-1">LE</span>
+            </div>
+          }
+        </div>
+
+        <!-- Description (ingredients & toppings) -->
+        <p class="card-desc-text mb-0">
+          {{ item.description }}
+        </p>
+      </div>
+
+      <!-- Signature Yellow Circular Plus Button at Bottom Corner -->
+      <div class="card-bottom-action pt-2">
+        <button
+          type="button"
+          class="btn-corner-plus"
+          [class.btn-corner-success]="isJustAdded()"
+          (click)="onQuickAdd($event)"
+          [attr.aria-label]="item.sizes ? 'تخصيص الصنف' : 'أضف الصنف للسلة'"
+          [title]="item.sizes ? 'تخصيص الصنف' : 'أضف الصنف للسلة'"
+        >
+          @if (isJustAdded()) {
+            <i class="bi bi-check-lg"></i>
+          } @else {
+            <i class="bi bi-plus-lg"></i>
+          }
+        </button>
+      </div>
+    </div>
+
+    <!-- Appetizing Food Image Column -->
+    <div class="card-image-col d-flex align-items-center justify-content-center p-2 p-sm-3">
+      <div class="food-img-wrapper position-relative">
+        <img
+          [src]="item.imageUrl"
+          [alt]="item.name"
+          class="food-image"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </div>
+</div>

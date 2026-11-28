@@ -1,0 +1,288 @@
+.sticky-category-bar {
+  position: sticky;
+  top: 80px;
+  z-index: 1020;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-header);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+:host-context([data-theme="dark"]),
+:host-context([data-bs-theme="dark"]),
+.dark-theme .sticky-category-bar {
+  background-color: rgba(19, 18, 17, 0.94);
+  border-bottom: 1px solid #272522;
+}
+
+.category-pills-scroll-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 0.25rem 0.25rem;
+  scroll-padding: 0 1rem;
+  flex: 1 1 auto;
+  min-width: 0;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Category Pill Buttons (Matching NestBurger reference) */
+.category-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1.35rem;
+  border-radius: 9999px;
+  border: 1px solid var(--pill-border);
+  background-color: var(--pill-bg);
+  color: var(--pill-text);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  flex-shrink: 0;
+  user-select: none;
+
+  &:hover {
+    border-color: var(--brand-yellow);
+    background-color: rgba(250, 204, 21, 0.12);
+    color: var(--text-primary);
+    transform: translateY(-1px);
+  }
+
+  &.active {
+    background-color: var(--brand-yellow) !important;
+    border-color: var(--brand-yellow) !important;
+    color: #141414 !important;
+    font-weight: 800;
+    box-shadow: 0 4px 14px rgba(250, 204, 21, 0.45);
+  }
+}
+
+:host-context([data-theme="dark"]) .category-nav-pill:not(.active),
+:host-context([data-bs-theme="dark"]) .category-nav-pill:not(.active),
+.dark-theme .category-nav-pill:not(.active) {
+  background-color: #1A1815;
+  border-color: #2E2A24;
+  color: #D4D0C5;
+
+  &:hover {
+    background-color: rgba(250, 204, 21, 0.15);
+    border-color: var(--brand-yellow);
+    color: #F7F3EA;
+  }
+}
+
+.search-compact-wrapper {
+  width: 230px;
+  flex-shrink: 0;
+
+  .input-group-text {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+
+    i {
+      font-size: 0.85rem;
+    }
+  }
+
+  input {
+    border-color: var(--border-color);
+    color: var(--text-primary);
+
+    &::placeholder {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  }
+}
+
+/* BOXED CANVAS WRAPPER & CONTAINER (مطابق لشكل NestBurger في لقطة الشاشة) */
+.menu-canvas-wrapper {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 1rem;
+
+  @media (min-width: 768px) {
+    padding: 0 1.5rem;
+  }
+}
+
+.menu-canvas-container {
+  background-color: var(--bg-canvas-container);
+  border: 1px solid var(--border-canvas-container);
+  border-radius: 36px 36px 24px 24px;
+  box-shadow: var(--shadow-canvas-container);
+  padding: 2.25rem 1.25rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+
+  @media (min-width: 768px) {
+    padding: 3rem 2.25rem;
+    border-radius: 40px 40px 28px 28px;
+  }
+
+  @media (min-width: 1200px) {
+    padding: 3.5rem 2.75rem;
+  }
+}
+
+/* Offers Section Header */
+.offers-header-block {
+  .special-offers-label {
+    font-family: 'Outfit', 'Cairo', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: #D97706;
+  }
+
+  .offers-main-title {
+    font-size: 2.75rem;
+    font-weight: 900;
+    color: var(--text-primary);
+    line-height: 1.1;
+  }
+}
+
+/* Hero Promo Banner (NestBurger بوكس النجدة) */
+.hero-promo-banner {
+  background: linear-gradient(135deg, #1C1917 0%, #0c0b0a 100%);
+  min-height: 270px;
+  border-color: rgba(250, 204, 21, 0.4) !important;
+
+  .banner-top-pill {
+    letter-spacing: 0.05em;
+    font-size: 0.85rem;
+  }
+
+  .hero-banner-title {
+    font-size: 2.1rem;
+    line-height: 1.25;
+    color: #FFFFFF !important;
+  }
+
+  .hero-promo-desc {
+    color: #F7F3EA !important;
+    font-size: 1rem;
+    line-height: 1.6;
+    opacity: 0.95;
+    max-width: 540px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+
+  .hero-promo-img-col {
+    min-height: 250px;
+  }
+
+  .hero-promo-img {
+    height: 100%;
+    min-height: 270px;
+    object-position: center;
+  }
+
+  .hero-promo-gradient-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #1C1917 0%, transparent 60%);
+    pointer-events: none;
+
+    @media (max-width: 767px) {
+      background: linear-gradient(0deg, #1C1917 0%, transparent 80%);
+    }
+  }
+}
+
+/* 3 Offer Cards Grid */
+.offer-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-color) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
+  }
+
+  .offer-card-header {
+    background: linear-gradient(180deg, rgba(250, 204, 21, 0.16) 0%, transparent 100%);
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .offer-price-block {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.35rem;
+
+    .offer-word {
+      font-family: var(--font-arabic);
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text-primary);
+    }
+
+    .offer-number {
+      font-size: 2.35rem;
+      font-weight: 900;
+      color: var(--brand-yellow);
+      line-height: 1;
+    }
+
+    .offer-currency {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+  }
+
+  .offer-card-img-wrapper {
+    height: 165px;
+    overflow: hidden;
+
+    .offer-card-img {
+      height: 100%;
+      width: 100%;
+      transition: transform 0.35s ease;
+    }
+  }
+
+  &:hover .offer-card-img {
+    transform: scale(1.05);
+  }
+}
+
+/* Category Header Banner */
+.category-header-banner {
+  .category-breadcrumb-label {
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+  }
+
+  .text-primary-theme {
+    color: var(--text-primary);
+  }
+
+  .category-legend-pill {
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    background-color: var(--pill-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+  }
+}

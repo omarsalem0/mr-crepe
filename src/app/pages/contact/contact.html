@@ -1,0 +1,161 @@
+<div class="contact-page py-5">
+  <div class="container py-lg-4">
+    
+    <!-- Page Header -->
+    <div class="text-center mb-5">
+      <span class="badge bg-brand-yellow text-dark fw-bold px-3 py-2 mb-2">تواصل معنا والفرع الرئيسي</span>
+      <h1 class="display-5 fw-black text-black mb-2">مستر كريب في خدمتكم دائماً</h1>
+      <p class="text-muted fs-5 mx-auto" style="max-width: 650px;">
+        جاهزون لاستقبال طلباتكم وتوصيل أشهى وأسخن بيتزا وكريب في جنزور والمناطق المجاورة حتى باب منزلك.
+      </p>
+    </div>
+
+    <!-- Quick Contact Cards -->
+    <div class="row g-4 mb-5">
+      <div class="col-12 col-md-4">
+        <div class="p-4 rounded-4 bg-white border border-2 text-center h-100 shadow-sm">
+          <div class="icon-circle bg-brand-yellow text-black mx-auto mb-3">
+            <i class="bi bi-telephone-fill fs-3"></i>
+          </div>
+          <h4 class="fw-bold mb-1">أرقام التوصيل والدليفري</h4>
+          <p class="text-muted small mb-3">لخدمة التوصيل السريع داخل جنزور والمناطق المجاورة</p>
+          <a href="tel:01030592974" class="fs-4 fw-black text-black text-decoration-none d-block mb-1">
+            01030592974
+          </a>
+          <div class="text-muted text-xs font-monospace">01008048966 / 01095527871</div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="p-4 rounded-4 bg-white border border-2 text-center h-100 shadow-sm">
+          <div class="icon-circle bg-primary text-white mx-auto mb-3">
+            <i class="bi bi-facebook fs-3"></i>
+          </div>
+          <h4 class="fw-bold mb-1">صفحة فيسبوك الرسمية</h4>
+          <p class="text-muted small mb-3">تابع جديد العروض والصور الحصرية</p>
+          <a href="https://facebook.com/1mr.crepe" target="_blank" class="btn btn-outline-dark fw-bold px-4">
+            <i class="bi bi-facebook me-1 text-primary"></i> 1mr.crepe
+          </a>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="p-4 rounded-4 bg-white border border-2 text-center h-100 shadow-sm">
+          <div class="icon-circle bg-brand-black text-brand-yellow mx-auto mb-3">
+            <i class="bi bi-clock-history fs-3"></i>
+          </div>
+          <h4 class="fw-bold mb-1">مواعيد العمل</h4>
+          <p class="text-muted small mb-2">طوال أيام الأسبوع بدون إجازات</p>
+          <div class="badge bg-light text-dark border fs-6 px-3 py-2 fw-bold">
+            11:00 صباحاً - 3:00 فجراً
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Branch Details & Feedback Form -->
+    <div class="row g-5">
+      
+      <!-- Branch Column (Single Branch) -->
+      <div class="col-12 col-lg-7">
+        <h3 class="fw-black mb-4 d-flex align-items-center gap-2">
+          <i class="bi bi-geo-alt-fill text-brand-yellow"></i>
+          <span>الفرع الوحيد لمستر كريب</span>
+        </h3>
+
+        <div class="branch-card p-4 rounded-4 bg-white border border-2 shadow-sm mb-4">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <span class="badge bg-brand-yellow text-black fw-bold mb-1">الفرع الرئيسي الوحيد</span>
+              <h4 class="fw-bold text-black mb-1">{{ branch.name }}</h4>
+              <div class="text-muted small">{{ branch.arabicName }}</div>
+            </div>
+            <span class="badge bg-warning-subtle text-dark border border-warning fw-bold">
+              <i class="bi bi-scooter me-1"></i> توصيل: {{ branch.deliveryTime }}
+            </span>
+          </div>
+
+          <p class="text-dark fw-semibold mb-3">
+            <i class="bi bi-pin-map-fill text-danger me-1"></i> العنوان: {{ branch.address }}
+          </p>
+
+          <div class="p-3 rounded-3 bg-light border mb-3">
+            <div class="fw-bold text-black mb-1"><i class="bi bi-telephone-inbound-fill text-warning me-1"></i> أرقام خدمة الدليفري والتوصيل:</div>
+            <div class="d-flex flex-wrap gap-2 mt-2">
+              <a href="tel:01030592974" class="btn btn-sm btn-dark fw-bold">01030592974</a>
+              <a href="tel:01008048966" class="btn btn-sm btn-outline-dark fw-bold">01008048966</a>
+              <a href="tel:01095527871" class="btn btn-sm btn-outline-dark fw-bold">01095527871</a>
+            </div>
+          </div>
+
+          <!-- Cash on Delivery Notice -->
+          <div class="p-3 rounded-3 bg-warning-subtle text-dark border border-warning fw-bold text-sm text-center">
+            <i class="bi bi-cash-stack text-black ms-1"></i> "الدفع نقدًا عند استلام الطلب."
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Message Form -->
+      <div class="col-12 col-lg-5">
+        <div class="p-4 p-sm-5 rounded-4 bg-brand-black text-white shadow-lg">
+          <div class="badge bg-brand-yellow text-dark fw-bold mb-2">خدمة العملاء والشكاوى</div>
+          <h3 class="fw-black text-white mb-2">شاركنا رأيك أو استفسارك</h3>
+          <p class="text-white-50 small mb-4">
+            رأيك يهمنا لتطوير مستر كريب وتقديم أفضل تجربة بيتزا وكريب في جنزور.
+          </p>
+
+          @if (isSent) {
+            <div class="alert alert-success d-flex align-items-center gap-2 rounded-3">
+              <i class="bi bi-check-circle-fill fs-4"></i>
+              <div>
+                <strong>تم استلام رسالتك بنجاح!</strong>
+                <div class="small">سيتواصل معك فريق خدمة عملاء مستر كريب قريباً.</div>
+              </div>
+            </div>
+          } @else {
+            <form (ngSubmit)="sendMessage()">
+              <div class="mb-3">
+                <label class="form-label text-white small fw-bold">الاسم الكريم *</label>
+                <input
+                  type="text"
+                  class="form-control form-control-dark"
+                  placeholder="مثال: محمد علي"
+                  required
+                  [(ngModel)]="contactName"
+                  name="cName"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label text-white small fw-bold">رقم الهاتف *</label>
+                <input
+                  type="tel"
+                  class="form-control form-control-dark"
+                  placeholder="010XXXXXXXX"
+                  required
+                  [(ngModel)]="contactPhone"
+                  name="cPhone"
+                />
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label text-white small fw-bold">الرسالة أو الملاحظات</label>
+                <textarea
+                  class="form-control form-control-dark"
+                  rows="4"
+                  placeholder="اكتب ملاحظاتك عن الطلب أو مقترحاتك..."
+                  [(ngModel)]="contactMessage"
+                  name="cMsg"
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-brand-yellow w-100 py-3 fw-bold">
+                <i class="bi bi-send-fill me-1"></i> إرسال الرسالة
+              </button>
+            </form>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

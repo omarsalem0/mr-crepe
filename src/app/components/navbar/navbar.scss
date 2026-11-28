@@ -1,0 +1,230 @@
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  z-index: 1030;
+
+  &.header-scrolled {
+    background-color: var(--bg-header);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  }
+}
+
+:host-context([data-theme="dark"].header-scrolled),
+:host-context([data-bs-theme="dark"].header-scrolled),
+.dark-theme .main-header.header-scrolled {
+  background-color: rgba(19, 18, 17, 0.94);
+  border-bottom: 1px solid #272522;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Brand Square Logo Badge */
+.brand-square-badge {
+  width: 46px;
+  height: 46px;
+  background-color: var(--brand-yellow);
+  color: #141414;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(250, 204, 21, 0.4);
+  line-height: 1;
+  user-select: none;
+  flex-shrink: 0;
+
+  .badge-text-top {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+  }
+
+  .badge-text-bottom {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    margin-top: 1px;
+  }
+}
+
+.brand-text-group {
+  line-height: 1.1;
+}
+
+.brand-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.brand-arabic-title {
+  font-family: var(--font-arabic);
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #ca8a04;
+}
+
+.brand-tagline {
+  font-family: var(--font-arabic);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+/* Absolutely Centered Navigation Links */
+.header-nav-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  z-index: 5;
+}
+
+.header-nav-link {
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.08rem;
+  text-decoration: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+  position: relative;
+
+  &:hover {
+    color: #ca8a04;
+  }
+
+  &.active {
+    color: var(--text-primary);
+    font-weight: 900;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 15%;
+      right: 15%;
+      height: 3px;
+      background-color: var(--brand-yellow);
+      border-radius: 2px;
+    }
+  }
+}
+
+/* Branch Yellow Pill Button */
+.btn-branch-pill {
+  background-color: var(--brand-yellow);
+  color: #141414;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.88rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 10px rgba(250, 204, 21, 0.35);
+  white-space: nowrap;
+
+  i {
+    font-size: 0.95rem;
+    color: #141414;
+  }
+
+  &:hover {
+    background-color: var(--brand-yellow-hover);
+    color: #000000;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(250, 204, 21, 0.5);
+  }
+}
+
+/* Circular Icon Buttons */
+.btn-icon-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background-color: var(--pill-bg);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+
+  &:hover {
+    border-color: var(--brand-yellow);
+    background-color: rgba(250, 204, 21, 0.15);
+    color: #ca8a04;
+    transform: translateY(-1px);
+  }
+
+  &.btn-whatsapp {
+    color: #1fa150;
+
+    i {
+      font-size: 1.15rem;
+      color: #1fa150;
+    }
+
+    &:hover {
+      background-color: #1fa150;
+      border-color: #1fa150;
+      color: #ffffff;
+
+      i {
+        color: #ffffff;
+      }
+    }
+  }
+}
+
+/* Mobile Drawer */
+.mobile-menu-drawer {
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+  .mobile-nav-link {
+    color: var(--text-primary);
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 0.5rem 0;
+    display: flex;
+    align-items: center;
+
+    &:hover {
+      color: #ca8a04;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out;
+}

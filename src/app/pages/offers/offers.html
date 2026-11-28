@@ -1,0 +1,76 @@
+<section class="offers-header bg-brand-black text-white py-5 border-bottom border-dark position-relative">
+  <div class="container py-3">
+    <div class="text-center">
+      <div class="badge bg-brand-yellow text-black fw-bold text-xs mb-3 px-3 py-1.5">
+        🔥 جديد وحصري من مستر كريب
+      </div>
+      <h1 class="display-4 fw-black font-heading text-white mb-2">جديد مستر كريب وأصناف النوادر</h1>
+      <p class="text-secondary mx-auto mb-0 fs-5" style="max-width: 650px;">
+        أصناف كريب مميزة ومبتكرة لمحبي الطعم القوي والميكسات الغنية باللحوم والفراخ والموتزاريلا.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-light">
+  <div class="container">
+    <!-- Single Branch Banner -->
+    <div class="p-4 rounded-4 bg-brand-yellow text-black border shadow-sm mb-5 d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <div>
+        <span class="badge bg-black text-brand-yellow fw-bold mb-1">الفرع الوحيد لخدمتكم</span>
+        <h4 class="fw-black mb-0">مستر كريب | جنزور - شارع حسيب</h4>
+        <div class="small fw-semibold mt-1">توصيل سريع وساخن • الدفع نقدًا عند استلام الطلب</div>
+      </div>
+      <a href="tel:01030592974" class="btn btn-dark fw-black px-4 py-2">
+        <i class="bi bi-telephone-fill text-warning me-1"></i> دليفري: 01030592974
+      </a>
+    </div>
+
+    <!-- Items Grid -->
+    <div class="row g-4">
+      @for (item of specials; track item.id) {
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 rounded-4 overflow-hidden border-0 shadow-sm bg-white d-flex flex-column justify-content-between">
+            <div class="position-relative" style="height: 220px;">
+              <img [src]="item.imageUrl" [alt]="item.name" class="w-100 h-100 object-fit-cover" />
+              <div class="position-absolute top-0 start-0 m-3">
+                <span class="badge bg-brand-yellow text-black fw-bold shadow">{{ item.badge || 'مميز' }}</span>
+              </div>
+              <div class="position-absolute bottom-0 start-0 m-3 text-white">
+                <span class="badge bg-dark bg-opacity-75 text-warning">
+                  <i class="bi bi-stopwatch me-1"></i> {{ item.prepTime }}
+                </span>
+              </div>
+            </div>
+
+            <div class="p-4 d-flex flex-column justify-content-between flex-grow-1">
+              <div>
+                <h4 class="fw-bold font-heading text-black mb-1">{{ item.name }}</h4>
+                <div class="text-muted text-xs mb-2 font-monospace">{{ item.arabicName }}</div>
+                <p class="text-muted text-sm mb-4">{{ item.description }}</p>
+              </div>
+
+              <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="text-2xs text-muted fw-bold">السعر</div>
+                  <div class="fw-black font-heading fs-4 text-black">
+                    {{ item.price }} <span class="text-xs text-muted font-normal">ج.م</span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  class="btn btn-brand-yellow fw-black px-4 py-2 d-flex align-items-center gap-2"
+                  (click)="customizeItem(item)"
+                >
+                  <i class="bi bi-cart-plus-fill"></i>
+                  <span>اطلب وتخصيص</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

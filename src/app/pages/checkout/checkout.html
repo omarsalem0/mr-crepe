@@ -1,0 +1,395 @@
+<div class="checkout-page-container py-5 min-vh-100">
+  <div class="container">
+    @if (!orderPlaced()) {
+      <!-- Breadcrumb & Back -->
+      <div class="mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <a routerLink="/menu" class="btn btn-link text-primary-theme text-decoration-none p-0 fw-bold">
+          <i class="bi bi-arrow-right ms-1"></i> العودة لقائمة الطعام
+        </a>
+        <div class="badge checkout-badge-strip px-3 py-2 shadow-xs fw-bold border">
+          <i class="bi bi-shield-check text-success ms-1"></i> الدفع عند الاستلام كاش فقط
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Right: Delivery Details Form -->
+        <div class="col-12 col-lg-7">
+          <div class="card checkout-card border shadow-sm rounded-4 p-4 p-md-5">
+            <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom border-theme">
+              <div class="step-num-circle bg-brand-yellow text-black fw-black">١</div>
+              <div>
+                <h3 class="fw-bold font-heading text-primary-theme mb-0">بيانات التوصيل والعنوان</h3>
+                <span class="text-secondary text-xs">أين تريد أن يوصل مندوب مستر كريب وجبتك الساخنة؟</span>
+              </div>
+            </div>
+
+            <form #checkoutForm="ngForm" (ngSubmit)="placeDemoOrder()">
+              <div class="row g-3">
+                <!-- Customer Name -->
+                <div class="col-12 col-sm-6">
+                  <label for="custName" class="form-label text-xs fw-bold text-secondary">
+                    الاسم بالكامل <span class="text-danger">*</span>
+                  </label>
+                  <input
+                    id="custName"
+                    type="text"
+                    name="customerName"
+                    class="form-control"
+                    placeholder="مثال: أحمد مصطفى"
+                    [(ngModel)]="customerName"
+                    required
+                    #nameCtrl="ngModel"
+                    [class.is-invalid]="nameCtrl.invalid && nameCtrl.touched"
+                  />
+                  @if (nameCtrl.invalid && nameCtrl.touched) {
+                    <div class="invalid-feedback text-xs">يرجى كتابة الاسم الكريم.</div>
+                  }
+                </div>
+
+                <!-- Phone Number -->
+                <div class="col-12 col-sm-6">
+                  <label for="custPhone" class="form-label text-xs fw-bold text-secondary">
+                    رقم الهاتف المحمول <span class="text-danger">*</span>
+                  </label>
+                  <div class="input-group">
+                    <span class="input-group-text checkout-input-addon text-xs font-monospace">+20</span>
+                    <input
+                      id="custPhone"
+                      type="tel"
+                      name="phoneNumber"
+                      class="form-control font-monospace"
+                      placeholder="010 1234 5678"
+                      [(ngModel)]="phoneNumber"
+                      required
+                      #phoneCtrl="ngModel"
+                      [class.is-invalid]="phoneCtrl.invalid && phoneCtrl.touched"
+                    />
+                  </div>
+                  @if (phoneCtrl.invalid && phoneCtrl.touched) {
+                    <div class="invalid-feedback text-xs d-block text-danger">يرجى إدخال رقم هاتف صحيح للتواصل.</div>
+                  }
+                </div>
+
+                <!-- Delivery Zone / Area -->
+                <div class="col-12 col-sm-6">
+                  <label for="custArea" class="form-label text-xs fw-bold text-secondary">
+                    المنطقة أو الحي <span class="text-danger">*</span>
+                  </label>
+                  <select id="custArea" name="area" class="form-select" [(ngModel)]="area" required>
+                    @for (a of areas; track a) {
+                      <option [value]="a">{{ a }}</option>
+                    }
+                  </select>
+                </div>
+
+                <!-- Street Address -->
+                <div class="col-12 col-sm-6">
+                  <label for="custStreet" class="form-label text-xs fw-bold text-secondary">
+                    اسم الشارع والميدان <span class="text-danger">*</span>
+                  </label>
+                  <input
+                    id="custStreet"
+                    type="text"
+                    name="streetAddress"
+                    class="form-control"
+                    placeholder="مثال: شارع حسيب بجوار المسجد، جنزور"
+                    [(ngModel)]="streetAddress"
+                    required
+                    #streetCtrl="ngModel"
+                    [class.is-invalid]="streetCtrl.invalid && streetCtrl.touched"
+                  />
+                  @if (streetCtrl.invalid && streetCtrl.touched) {
+                    <div class="invalid-feedback text-xs">يرجى كتابة عنوان الشارع بالتفصيل.</div>
+                  }
+                </div>
+
+                <!-- Building & Floor -->
+                <div class="col-12">
+                  <label for="custBldg" class="form-label text-xs fw-bold text-secondary">
+                    رقم العمارة / الدور / الشقة
+                  </label>
+                  <input
+                    id="custBldg"
+                    type="text"
+                    name="buildingAndApartment"
+                    class="form-control"
+                    placeholder="مثال: عمارة 14، الدور الثالث، شقة 6"
+                    [(ngModel)]="buildingAndApartment"
+                  />
+                </div>
+
+                <!-- Additional Instructions -->
+                <div class="col-12">
+                  <label for="custNotes" class="form-label text-xs fw-bold text-secondary">
+                    ملاحظات التوصيل أو الطهي (اختياري)
+                  </label>
+                  <textarea
+                    id="custNotes"
+                    name="notes"
+                    rows="2"
+                    class="form-control"
+                    placeholder="مثال: رن الجرس مرتين، يرجي إحضار فكة 200 جنيه، بدون بصل..."
+                    [(ngModel)]="notes"
+                  ></textarea>
+                </div>
+              </div>
+
+              <!-- Payment Method Section: CASH ON DELIVERY ONLY -->
+              <div class="mt-5 pt-4 border-top border-theme">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="step-num-circle bg-brand-yellow text-black fw-black">٢</div>
+                  <div>
+                    <h4 class="fw-bold font-heading text-primary-theme mb-0">طريقة الدفع</h4>
+                    <span class="text-secondary text-xs">الدفع عند استلام الطلب فقط</span>
+                  </div>
+                </div>
+
+                <!-- Prominent COD Card -->
+                <div class="payment-method-card active p-4 rounded-4 border-2 border-warning mb-3">
+                  <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="cod-icon-wrap bg-brand-yellow text-black rounded-circle d-flex align-items-center justify-content-center">
+                        <i class="bi bi-cash-stack fs-4"></i>
+                      </div>
+                      <div>
+                        <h5 class="fw-black mb-0 text-primary-theme">الدفع عند الاستلام (كاش)</h5>
+                        <div class="text-secondary small">Cash on Delivery</div>
+                      </div>
+                    </div>
+                    <span class="badge badge-cod-approved fw-bold px-3 py-2">
+                      <i class="bi bi-check-circle-fill ms-1"></i> الطريقة المعتمدة
+                    </span>
+                  </div>
+
+                  <div class="alert cod-notice-box mb-0 border shadow-xs p-3 rounded-3 mt-3">
+                    <div class="d-flex align-items-start gap-2">
+                      <i class="bi bi-info-circle-fill text-warning fs-5 flex-shrink-0"></i>
+                      <div class="text-primary-theme fw-bold">
+                        "الدفع نقدًا عند استلام الطلب."
+                        <div class="text-secondary fw-normal small mt-1">
+                          يتم دفع قيمة الطلب نقدًا للطيار مباشرة عند وصول الوجبة لباب منزلك. لا حاجة لأي بطاقة بنكية.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Submit CTA Button -->
+              <div class="mt-4 pt-2">
+                <button
+                  type="submit"
+                  class="btn btn-brand-yellow w-100 py-3 rounded-pill fw-black font-heading fs-5 shadow-lg d-flex justify-content-center align-items-center gap-2"
+                  [disabled]="isSubmitting() || checkoutForm.invalid || cartService.cartItems().length === 0"
+                >
+                  @if (isSubmitting()) {
+                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                    <span>جاري إرسال الطلب للمطبخ...</span>
+                  } @else {
+                    <i class="bi bi-bag-check-fill fs-5"></i>
+                    <span>تأكيد وإرسال الطلب ({{ cartService.total() }} ج.م)</span>
+                  }
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Left: Order Summary Column -->
+        <div class="col-12 col-lg-5">
+          <div class="card checkout-card border shadow-sm rounded-4 p-4 sticky-top" style="top: 100px;">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom border-theme">
+              <h4 class="fw-bold font-heading text-primary-theme mb-0">ملخص الطلب</h4>
+              <span class="badge checkout-badge-strip border">
+                {{ cartService.totalItemsCount() }} أصناف
+              </span>
+            </div>
+
+            <!-- Items List -->
+            @if (cartService.cartItems().length === 0) {
+              <div class="text-center py-4">
+                <i class="bi bi-cart-x fs-1 text-muted mb-2"></i>
+                <p class="text-secondary mb-3 small">سلتك فارغة حالياً</p>
+                <a routerLink="/menu" class="btn btn-brand-yellow btn-sm fw-bold">تصفح المنيو</a>
+              </div>
+            } @else {
+              <div class="checkout-items-list d-flex flex-column gap-3 mb-4 max-h-350 overflow-y-auto pe-1">
+                @for (item of cartService.cartItems(); track item.uniqueKey) {
+                  <div class="checkout-item-box d-flex align-items-center gap-3 p-2.5 rounded-3 border">
+                    <img
+                      [src]="item.item.imageUrl"
+                      [alt]="item.item.name"
+                      class="rounded-3 object-fit-cover"
+                      style="width: 56px; height: 56px;"
+                    />
+                    <div class="flex-grow-1 min-w-0">
+                      <div class="d-flex justify-content-between align-items-start">
+                        <h6 class="fw-bold text-primary-theme mb-0 text-truncate text-sm">{{ item.item.name }}</h6>
+                        <span class="fw-bold text-primary-theme text-sm text-nowrap ms-2">
+                          {{ item.totalPrice }} ج.م
+                        </span>
+                      </div>
+                      <div class="text-secondary text-2xs mt-1">
+                        {{ item.quantity }}x
+                        @if (item.selectedSize) {
+                          <span class="ms-1">({{ item.selectedSize }})</span>
+                        }
+                      </div>
+                      @if (item.selectedExtras && item.selectedExtras.length > 0) {
+                        <div class="text-warning text-2xs">
+                          + {{ item.selectedExtras.length }} إضافات
+                        </div>
+                      }
+                    </div>
+                  </div>
+                }
+              </div>
+
+              <!-- Price Breakdown -->
+              <div class="checkout-breakdown-box p-3 rounded-3 border mb-3">
+                <div class="d-flex justify-content-between text-secondary text-sm mb-2">
+                  <span>المجموع الفرعي للأصناف</span>
+                  <span class="fw-bold text-primary-theme">{{ cartService.subtotal() }} ج.م</span>
+                </div>
+
+                <div class="d-flex justify-content-between text-secondary text-sm mb-2">
+                  <span>رسوم التوصيل</span>
+                  <span class="fw-bold text-primary-theme">
+                    {{ cartService.deliveryFee() === 0 ? 'مجاناً' : cartService.deliveryFee() + ' ج.م' }}
+                  </span>
+                </div>
+
+                <div class="pt-2 border-top border-theme d-flex justify-content-between align-items-center mt-2">
+                  <span class="fw-black font-heading fs-5 text-primary-theme">الإجمالي للدفع كاش</span>
+                  <span class="fw-black font-heading fs-3 checkout-total-value">
+                    {{ cartService.total() }} <span class="fs-6 fw-bold text-secondary">ج.م</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Delivery Time Guarantee -->
+              <div class="checkout-time-box d-flex align-items-center gap-2 text-secondary text-xs p-2.5 rounded-3 border">
+                <i class="bi bi-clock-history text-warning fs-5"></i>
+                <span>وقت التوصيل التقديري: <strong class="text-primary-theme">30 إلى 45 دقيقة</strong></span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    } @else {
+      <!-- CONFIRMATION SCREEN (Demonstration) -->
+      <div class="order-confirmation-wrapper py-4">
+        <div class="card checkout-card border shadow-lg rounded-5 overflow-hidden max-w-750 mx-auto">
+          
+          <!-- Header Banner -->
+          <div class="bg-brand-black text-center p-5 text-white position-relative">
+            <div class="success-animation-circle mx-auto mb-3 bg-brand-yellow text-black rounded-circle d-flex align-items-center justify-content-center shadow-lg">
+              <i class="bi bi-check-lg fs-1 fw-black"></i>
+            </div>
+            <div class="badge bg-brand-yellow text-black fw-bold mb-2 px-3 py-1.5">
+              تم تأكيد الطلب بنجاح! 🔥
+            </div>
+            <h2 class="display-6 fw-black font-heading text-white mb-2">
+              شكراً لك، {{ confirmedOrder()?.customerName }}!
+            </h2>
+            <p class="text-white-50 mx-auto mb-0" style="max-width: 500px;">
+              طلبك الآن في المطبخ تحت أيدي شيف مستر كريب وسيتصل بك الطيار فور اقترابه من موقعك.
+            </p>
+          </div>
+
+          <!-- Order Ticket Body -->
+          <div class="p-4 p-md-5">
+            <!-- Order ID & Status Header -->
+            <div class="checkout-item-box p-3 rounded-4 border d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+              <div>
+                <span class="text-2xs text-secondary fw-bold d-block">رقم الطلب التجريبي</span>
+                <span class="fs-4 fw-black font-heading text-primary-theme font-monospace">
+                  #{{ confirmedOrder()?.orderId }}
+                </span>
+              </div>
+              <div class="text-start">
+                <span class="text-2xs text-secondary fw-bold d-block">وقت التوصيل المتوقع</span>
+                <span class="badge bg-brand-yellow text-black fs-6 px-3 py-2 fw-bold">
+                  <i class="bi bi-scooter ms-1"></i> 30 - 45 دقيقة
+                </span>
+              </div>
+            </div>
+
+            <!-- Delivery Info Recap -->
+            <div class="mb-4">
+              <h5 class="fw-bold font-heading text-primary-theme mb-3">تفاصيل التوصيل:</h5>
+              <div class="row g-2 small text-secondary">
+                <div class="col-12 col-sm-6">
+                  <strong class="text-primary-theme">العنوان:</strong>
+                  {{ confirmedOrder()?.area }}، {{ confirmedOrder()?.streetAddress }}
+                  @if (confirmedOrder()?.buildingAndApartment) {
+                    ، {{ confirmedOrder()?.buildingAndApartment }}
+                  }
+                </div>
+                <div class="col-12 col-sm-6">
+                  <strong class="text-primary-theme">رقم الهاتف:</strong>
+                  <span class="font-monospace text-primary-theme fw-bold">{{ confirmedOrder()?.phoneNumber }}</span>
+                </div>
+                @if (confirmedOrder()?.notes) {
+                  <div class="col-12">
+                    <strong class="text-primary-theme">ملاحظات:</strong> {{ confirmedOrder()?.notes }}
+                  </div>
+                }
+              </div>
+            </div>
+
+            <!-- Ordered Items List -->
+            <div class="mb-4">
+              <h5 class="fw-bold font-heading text-primary-theme mb-3">الأصناف المطلوبة:</h5>
+              <div class="d-flex flex-column gap-2 border rounded-3 p-3 checkout-breakdown-box">
+                @for (item of confirmedOrder()?.items; track item.uniqueKey) {
+                  <div class="d-flex justify-content-between align-items-center text-sm py-1 border-bottom border-theme">
+                    <div>
+                      <strong class="text-primary-theme">{{ item.quantity }}x</strong> {{ item.item.name }}
+                      @if (item.selectedSize) {
+                        <span class="text-secondary small">({{ item.selectedSize }})</span>
+                      }
+                    </div>
+                    <span class="fw-bold text-primary-theme">{{ item.totalPrice }} ج.م</span>
+                  </div>
+                }
+
+                <div class="pt-2 d-flex justify-content-between text-secondary text-xs">
+                  <span>رسوم التوصيل:</span>
+                  <span class="text-primary-theme">{{ confirmedOrder()?.deliveryFee === 0 ? 'مجاناً' : confirmedOrder()?.deliveryFee + ' ج.م' }}</span>
+                </div>
+
+                <div class="pt-2 border-top border-theme d-flex justify-content-between align-items-center fw-black fs-5 text-primary-theme">
+                  <span>المبلغ الإجمالي المطلوب نقداً:</span>
+                  <span class="fs-4 text-warning bg-brand-black px-3 py-1 rounded-pill">
+                    {{ confirmedOrder()?.total }} ج.م
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Highlight Box -->
+            <div class="p-3 rounded-4 payment-method-card active border border-warning text-center mb-4">
+              <div class="fw-black text-primary-theme fs-5 mb-1">
+                <i class="bi bi-cash-coin me-1 text-warning"></i> "الدفع نقدًا عند استلام الطلب."
+              </div>
+              <p class="text-secondary small mb-0">
+                يرجى تحضير المبلغ نقداً للمندوب عند وصوله بالطلب ساخناً إليك.
+              </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+              <button type="button" class="btn btn-outline-secondary fw-bold px-4 py-2" (click)="printReceipt()">
+                <i class="bi bi-printer ms-1"></i> طباعة الفاتورة (Demo)
+              </button>
+              <button type="button" class="btn btn-brand-yellow fw-black px-4 py-2" (click)="orderAgain()">
+                <i class="bi bi-arrow-repeat ms-1"></i> طلب وجبة جديدة
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
