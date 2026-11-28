@@ -45,26 +45,26 @@
 <main class="menu-page-main py-4">
   <div class="menu-canvas-wrapper">
     
-    <!-- Mobile Search Bar -->
-    <div class="d-lg-none mb-3">
-      <div class="card p-3 rounded-4 border shadow-xs bg-theme-card">
-        <div class="d-flex align-items-center gap-2">
-          <i class="bi bi-search text-muted"></i>
-          <input
-            type="text"
-            class="form-control form-control-sm border-0 bg-transparent shadow-none"
-            placeholder="ابحث عن وجبتك (بيتزا، مهند، كرانشي، سجق...)"
-            [ngModel]="searchQuery()"
-            (ngModelChange)="searchQuery.set($event)"
-          />
-          @if (searchQuery()) {
+    <!-- Mobile Search Bar (Shown when active or filtered) -->
+    @if (searchQuery()) {
+      <div class="d-lg-none mb-3">
+        <div class="card p-2.5 rounded-4 border shadow-xs bg-theme-card">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-search text-warning"></i>
+            <input
+              type="text"
+              class="form-control form-control-sm border-0 bg-transparent shadow-none"
+              placeholder="ابحث عن وجبتك (بيتزا، مهند، كرانشي، سجق...)"
+              [ngModel]="searchQuery()"
+              (ngModelChange)="searchQuery.set($event)"
+            />
             <button class="btn btn-sm text-danger p-0 border-0" (click)="searchQuery.set('')">
               <i class="bi bi-x-circle-fill"></i>
             </button>
-          }
+          </div>
         </div>
       </div>
-    </div>
+    }
 
     <!-- Active Search Filter Alert -->
     @if (searchQuery()) {
