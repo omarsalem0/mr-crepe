@@ -225,10 +225,10 @@
             </div>
           </div>
 
-          <!-- Food Cards Grid (2-column layout matching reference screenshot) -->
-          <div class="row g-4">
+          <!-- Food Cards Grid (Vertical cards with image on top matching user reference) -->
+          <div class="row g-3 g-md-4">
             @for (item of section.items; track item.id) {
-              <div class="col-12 col-lg-6">
+              <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
                 <app-product-card [item]="item"></app-product-card>
               </div>
             }
