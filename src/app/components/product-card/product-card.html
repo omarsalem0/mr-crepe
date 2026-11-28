@@ -1,4 +1,4 @@
-<div class="vertical-food-card card h-100 position-relative overflow-hidden" (click)="openCustomize()">
+<div class="vertical-food-card card h-100 position-relative d-flex flex-column" (click)="openCustomize()">
   <!-- Top Image Container -->
   <div class="card-image-wrapper position-relative overflow-hidden">
     <img
@@ -29,32 +29,32 @@
   </div>
 
   <!-- Card Body (تحتها الكلام والأسعار والزر) -->
-  <div class="card-body p-3.5 d-flex flex-column justify-content-between">
+  <div class="card-body p-3 d-flex flex-column justify-content-between flex-grow-1">
     <div>
       <!-- Food Name (Arabic primary, English secondary) -->
       <h3 class="card-title-ar fw-bold font-heading mb-1 text-primary-theme">
         {{ item.name }}
       </h3>
       @if (item.arabicName && item.arabicName !== item.name) {
-        <div class="card-title-en text-xs text-muted mb-2 font-monospace">
+        <div class="card-title-en text-2xs text-muted mb-2 font-monospace">
           {{ item.arabicName }}
         </div>
       }
 
       <!-- Description / Ingredients -->
-      <p class="card-description text-secondary text-xs mb-3">
+      <p class="card-description text-secondary text-xs mb-2">
         {{ item.description }}
       </p>
     </div>
 
-    <div>
+    <div class="mt-auto">
       <!-- Price & Sizes Row -->
-      <div class="card-pricing-strip mb-3 pt-2 border-top border-theme">
+      <div class="card-pricing-strip mb-2.5 pt-2 border-top border-theme">
         @if (item.sizes && item.sizes.length > 0) {
           <!-- Multi-size display: clean compact badges -->
           <div class="d-flex align-items-center justify-content-between flex-wrap gap-1">
-            <span class="text-xs text-muted fw-bold">الأسعار:</span>
-            <div class="d-flex align-items-center gap-1.5 flex-wrap">
+            <span class="text-2xs text-muted fw-bold">الأسعار:</span>
+            <div class="d-flex align-items-center gap-1 flex-wrap">
               @for (s of item.sizes; track s.name) {
                 <span class="size-pill-tag">
                   <span class="size-name">{{ s.name }}:</span>
@@ -76,7 +76,7 @@
       <!-- Full-Width "Add to Cart" Button (Matching reference) -->
       <button
         type="button"
-        class="btn btn-add-cart w-100 py-2.5 rounded-3 fw-bold font-heading d-flex align-items-center justify-content-center gap-2"
+        class="btn btn-add-cart w-100 py-2.5 rounded-3 fw-bold font-heading d-flex align-items-center justify-content-center gap-2 shadow-xs"
         [class.btn-just-added]="isJustAdded()"
         (click)="onQuickAdd($event)"
       >
