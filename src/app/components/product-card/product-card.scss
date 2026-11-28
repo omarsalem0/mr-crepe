@@ -73,19 +73,19 @@
 
 /* Pricing */
 .card-pricing-strip {
-  min-height: 38px;
+  min-height: 42px;
 }
 
 .size-pill-tag {
   background-color: var(--bg-card-inner);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
-  padding: 0.15rem 0.45rem;
-  font-size: 0.75rem;
+  border-radius: 8px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.78rem;
 
   .size-name {
     color: var(--text-muted);
-    margin-inline-end: 2px;
+    margin-inline-end: 4px;
   }
 
   .size-val {
@@ -95,7 +95,7 @@
   .size-cur {
     font-size: 0.65rem;
     color: var(--text-muted);
-    margin-inline-start: 1px;
+    margin-inline-start: 2px;
   }
 }
 

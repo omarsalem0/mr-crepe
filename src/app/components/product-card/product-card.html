@@ -29,13 +29,13 @@
     </div>
 
     <div class="mt-auto">
-      <!-- Price & Sizes Row -->
-      <div class="card-pricing-strip mb-2.5 pt-2 border-top border-theme">
+      <!-- Price & Sizes Row with generous breathing room -->
+      <div class="card-pricing-strip mb-3 pt-2.5 border-top border-theme">
         @if (item.sizes && item.sizes.length > 0) {
-          <!-- Multi-size display: clean compact badges -->
-          <div class="d-flex align-items-center justify-content-between flex-wrap gap-1">
-            <span class="text-2xs text-muted fw-bold">الأسعار:</span>
-            <div class="d-flex align-items-center gap-1 flex-wrap">
+          <!-- Multi-size display: clean spaced badges -->
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <span class="text-xs text-muted fw-bold">الأسعار:</span>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
               @for (s of item.sizes; track s.name) {
                 <span class="size-pill-tag">
                   <span class="size-name">{{ s.name }}:</span>
@@ -54,21 +54,23 @@
         }
       </div>
 
-      <!-- Signature Yellow Pill Button Matching Reference Screenshot -->
-      <button
-        type="button"
-        class="btn btn-card-add-pill w-100 py-2.5 rounded-pill fw-black font-heading d-flex align-items-center justify-content-center gap-2"
-        [class.btn-just-added]="isJustAdded()"
-        (click)="onQuickAdd($event)"
-      >
-        @if (isJustAdded()) {
-          <i class="bi bi-check-lg fs-5"></i>
-          <span>تمت الإضافة!</span>
-        } @else {
-          <i class="bi bi-plus-lg fs-5"></i>
-          <span>أضف للسلة</span>
-        }
-      </button>
+      <!-- Signature Yellow Pill Button with clear top separation -->
+      <div class="pt-1.5">
+        <button
+          type="button"
+          class="btn btn-card-add-pill w-100 py-2.5 rounded-pill fw-black font-heading d-flex align-items-center justify-content-center gap-2"
+          [class.btn-just-added]="isJustAdded()"
+          (click)="onQuickAdd($event)"
+        >
+          @if (isJustAdded()) {
+            <i class="bi bi-check-lg fs-5"></i>
+            <span>تمت الإضافة!</span>
+          } @else {
+            <i class="bi bi-plus-lg fs-5"></i>
+            <span>أضف للسلة</span>
+          }
+        </button>
+      </div>
     </div>
   </div>
 </div>

@@ -1,15 +1,15 @@
 <!-- Main Fixed Header (Matching NestBurger reference on mobile and desktop) -->
 <header class="main-header" [class.header-scrolled]="isScrolled()">
-  <div class="header-container container-fluid px-3 px-md-5 h-100">
+  <div class="header-container container-fluid px-2.5 px-md-5 h-100">
     <div class="d-flex align-items-center justify-content-between h-100 position-relative">
       
-      <!-- Right: Brand Logo (Square Yellow Badge + Text on desktop, Clean Yellow Badge only on mobile) -->
-      <a routerLink="/" class="navbar-brand d-flex align-items-center gap-2 text-decoration-none">
+      <!-- Right: Brand Logo (Square Yellow Badge + Text on desktop, Clean Yellow Badge on mobile) -->
+      <a routerLink="/" class="navbar-brand d-flex align-items-center gap-2 text-decoration-none flex-shrink-0">
         <div class="brand-square-badge">
           <span class="badge-text-top">MR</span>
           <span class="badge-text-bottom">CREPE</span>
         </div>
-        <div class="d-none d-md-flex flex-column text-start brand-text-group">
+        <div class="d-none d-lg-flex flex-column text-start brand-text-group">
           <div class="d-flex align-items-baseline gap-1">
             <span class="brand-title">MR. CREPE</span>
             <span class="brand-arabic-title">مستر كريب</span>
@@ -18,8 +18,8 @@
         </div>
       </a>
 
-      <!-- Center: Navigation Links (Absolutely Centered on Desktop) -->
-      <nav class="header-nav-center d-none d-md-flex align-items-center">
+      <!-- Center: Navigation Links (المنيو & زورونا) - VISIBLE on mobile & desktop! -->
+      <nav class="header-nav-center d-flex align-items-center gap-2 gap-md-4">
         <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="header-nav-link">
           المنيو
         </a>
@@ -28,8 +28,8 @@
         </a>
       </nav>
 
-      <!-- Left: Action Controls (In RTL order: Search -> Dark Toggle -> WhatsApp -> Branch Pill) -->
-      <div class="d-flex align-items-center gap-1.5 gap-sm-2.5">
+      <!-- Left: Action Controls -->
+      <div class="d-flex align-items-center gap-1.5 gap-sm-2 flex-shrink-0">
         <!-- Search Button -->
         <button
           type="button"
@@ -67,8 +67,8 @@
           <i class="bi bi-whatsapp"></i>
         </a>
 
-        <!-- Branch Pill Button (Yellow Pill - Visible on mobile exactly like NestBurger) -->
-        <a routerLink="/contact" class="btn-branch-pill d-inline-flex align-items-center gap-1">
+        <!-- Branch Pill Button (Yellow Pill) -->
+        <a routerLink="/contact" class="btn-branch-pill d-none d-sm-inline-flex align-items-center gap-1">
           <i class="bi bi-geo-alt-fill"></i>
           <span>فرع جنزور</span>
         </a>
