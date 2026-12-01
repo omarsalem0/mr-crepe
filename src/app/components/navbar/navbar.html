@@ -1,79 +1,67 @@
-<!-- Main Fixed Header (Matching NestBurger reference on mobile and desktop) -->
-<header class="main-header" [class.header-scrolled]="isScrolled()">
-  <div class="header-container container-fluid px-2.5 px-md-5 h-100">
-    <div class="d-flex align-items-center justify-content-between h-100 position-relative">
-      
-      <!-- Right: Brand Logo (Square Yellow Badge + Text on desktop, Clean Yellow Badge on mobile) -->
-      <a routerLink="/" class="navbar-brand d-flex align-items-center gap-2 text-decoration-none flex-shrink-0">
-        <div class="brand-square-badge">
-          <span class="badge-text-top">MR</span>
-          <span class="badge-text-bottom">CREPE</span>
-        </div>
-        <div class="d-none d-lg-flex flex-column text-start brand-text-group">
-          <div class="d-flex align-items-baseline gap-1">
-            <span class="brand-title">MR. CREPE</span>
-            <span class="brand-arabic-title">مستر كريب</span>
-          </div>
-          <span class="brand-tagline">بيتزا • كريب • جنزور</span>
-        </div>
+<!-- Main Fixed Header (Crepiano-style transparent-to-frosted top bar in Black + Yellow + White) -->
+<header class="cr-header" [class.cr-header-scrolled]="isScrolled()">
+  <div class="cr-header-inner">
+    <!-- Right (RTL start): Brand Logo -->
+    <a routerLink="/" class="cr-brand-link" aria-label="MR. CREPE · مستر كريب">
+      <div class="cr-logo-circle">
+        <img src="assets/mr-crepe-logo.jpg" alt="MR. CREPE" class="cr-logo-img" />
+      </div>
+      <div class="d-none d-lg-flex flex-column cr-brand-meta">
+        <span class="cr-brand-name-en font-latin">MR. CREPE</span>
+        <span class="cr-brand-name-ar">مستر كريب · جنزور</span>
+      </div>
+    </a>
+
+    <!-- Center: Navigation Links (المنيو & زورونا) -->
+    <nav class="cr-nav-center" aria-label="التنقل الرئيسي">
+      <button type="button" class="cr-nav-link" (click)="scrollToSection('menu')">
+        المنيو
+      </button>
+      <button type="button" class="cr-nav-link" (click)="scrollToSection('visit')">
+        زورونا
+      </button>
+    </nav>
+
+    <!-- Left (RTL end): Search, Theme Toggle, WhatsApp, Order CTA -->
+    <div class="cr-header-actions">
+      <button
+        type="button"
+        class="cr-icon-btn"
+        (click)="openSearch()"
+        title="ابحث في المنيو"
+        aria-label="ابحث في المنيو"
+      >
+        <i class="bi bi-search"></i>
+      </button>
+
+      <button
+        type="button"
+        class="cr-icon-btn"
+        (click)="toggleTheme()"
+        [title]="themeService.isDarkMode() ? 'الوضع النهاري' : 'الوضع الليلي'"
+        [attr.aria-label]="themeService.isDarkMode() ? 'الوضع النهاري' : 'الوضع الليلي'"
+      >
+        @if (themeService.isDarkMode()) {
+          <i class="bi bi-sun text-brand-yellow"></i>
+        } @else {
+          <i class="bi bi-moon"></i>
+        }
+      </button>
+
+      <a
+        href="https://wa.me/201030592974"
+        target="_blank"
+        class="cr-icon-btn cr-whatsapp-btn d-none d-sm-inline-flex"
+        title="تواصل واتساب"
+        aria-label="تواصل واتساب"
+      >
+        <i class="bi bi-whatsapp"></i>
       </a>
 
-      <!-- Center: Navigation Links (المنيو & زورونا) - VISIBLE on mobile & desktop! -->
-      <nav class="header-nav-center d-flex align-items-center gap-2 gap-md-4">
-        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="header-nav-link">
-          المنيو
-        </a>
-        <a routerLink="/contact" routerLinkActive="active" class="header-nav-link">
-          زورونا
-        </a>
-      </nav>
-
-      <!-- Left: Action Controls -->
-      <div class="d-flex align-items-center gap-1.5 gap-sm-2 flex-shrink-0">
-        <!-- Search Button -->
-        <button
-          type="button"
-          class="btn-icon-circle"
-          (click)="goToSearch()"
-          title="بحث في المنيو"
-          aria-label="بحث في المنيو"
-        >
-          <i class="bi bi-search"></i>
-        </button>
-
-        <!-- Dark / Light Mode Toggle Button -->
-        <button
-          type="button"
-          class="btn-icon-circle"
-          (click)="toggleTheme()"
-          [title]="themeService.isDarkMode() ? 'الوضع النهاري' : 'الوضع الليلي'"
-          [attr.aria-label]="themeService.isDarkMode() ? 'الوضع النهاري' : 'الوضع الليلي'"
-        >
-          @if (themeService.isDarkMode()) {
-            <i class="bi bi-sun-fill text-warning"></i>
-          } @else {
-            <i class="bi bi-moon"></i>
-          }
-        </button>
-
-        <!-- WhatsApp Button -->
-        <a
-          href="https://wa.me/201030592974"
-          target="_blank"
-          class="btn-icon-circle btn-whatsapp text-decoration-none"
-          title="تواصل واتساب"
-          aria-label="تواصل واتساب"
-        >
-          <i class="bi bi-whatsapp"></i>
-        </a>
-
-        <!-- Branch Pill Button (Yellow Pill) -->
-        <a routerLink="/contact" class="btn-branch-pill d-none d-sm-inline-flex align-items-center gap-1">
-          <i class="bi bi-geo-alt-fill"></i>
-          <span>فرع جنزور</span>
-        </a>
-      </div>
-
+      <button type="button" class="cr-cta-btn" (click)="scrollToSection('menu')">
+        <span>اطلب الآن</span>
+        <span class="cr-cta-arrow" aria-hidden="true">←</span>
+      </button>
     </div>
   </div>
 </header>

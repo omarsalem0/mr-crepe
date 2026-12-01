@@ -1,10 +1,11 @@
 import { Component, inject, computed, signal, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-product-customize-modal',
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './product-customize-modal.html',
   styleUrl: './product-customize-modal.scss',
 })
@@ -17,7 +18,7 @@ export class ProductCustomizeModalComponent {
   readonly selectedCrust = signal<string>('');
   readonly selectedExtras = signal<{ name: string; price: number }[]>([]);
   readonly quantity = signal<number>(1);
-  readonly isCombo = signal<boolean>(false);
+  readonly notes = signal<string>('');
   readonly isExtrasOpen = signal<boolean>(false);
 
   constructor() {
@@ -38,7 +39,7 @@ export class ProductCustomizeModalComponent {
 
         this.selectedExtras.set([]);
         this.quantity.set(1);
-        this.isCombo.set(false);
+        this.notes.set('');
         this.isExtrasOpen.set(false);
       }
     });
@@ -54,10 +55,6 @@ export class ProductCustomizeModalComponent {
 
   selectCrust(crust: string): void {
     this.selectedCrust.set(crust);
-  }
-
-  toggleCombo(): void {
-    this.isCombo.update((v) => !v);
   }
 
   toggleExtrasAccordion(): void {
@@ -100,10 +97,6 @@ export class ProductCustomizeModalComponent {
       }
     }
 
-    if (this.isCombo()) {
-      base += 25; // Combo meal addon
-    }
-
     if (this.selectedCrust() && this.selectedCrust().includes('+5')) {
       base += 5;
     }
@@ -120,17 +113,13 @@ export class ProductCustomizeModalComponent {
     const item = this.currentItem;
     if (!item) return;
 
-    const extras = [...this.selectedExtras()];
-    if (this.isCombo()) {
-      extras.push({ name: 'كومبو (بطاطس + كولا)', price: 25 });
-    }
-
     this.cartService.addToCart(
       item,
       this.selectedSize() || undefined,
       this.selectedCrust() || undefined,
-      extras,
-      this.quantity()
+      [...this.selectedExtras()],
+      this.quantity(),
+      this.notes().trim() || undefined
     );
 
     this.closeModal();

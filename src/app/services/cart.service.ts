@@ -16,6 +16,7 @@ export interface ToastInfo {
 export class CartService {
   readonly cartItems = signal<CartItem[]>(this.loadCartFromStorage());
   readonly isDrawerOpen = signal<boolean>(false);
+  readonly isSearchOpen = signal<boolean>(false);
   readonly customizingItem = signal<MenuItem | null>(null);
   readonly toast = signal<ToastInfo | null>(null);
   readonly latestOrder = signal<OrderDetails | null>(this.loadLatestOrderFromStorage());
@@ -97,7 +98,8 @@ export class CartService {
     selectedSize?: string,
     selectedCrust?: string,
     selectedExtras?: { name: string; price: number }[],
-    quantity: number = 1
+    quantity: number = 1,
+    notes?: string
   ): void {
     // Calculate unit price
     let unitPrice = item.price;
@@ -119,7 +121,8 @@ export class CartService {
 
     // Build unique key
     const extrasKey = (selectedExtras || []).map((e) => e.name).sort().join('|');
-    const uniqueKey = `${item.id}_${selectedSize || 'default'}_${selectedCrust || 'default'}_${extrasKey}`;
+    const noteKey = (notes || '').trim();
+    const uniqueKey = `${item.id}_${selectedSize || 'default'}_${selectedCrust || 'default'}_${extrasKey}_${noteKey}`;
 
     const currentItems = [...this.cartItems()];
     const existingIndex = currentItems.findIndex((ci) => ci.uniqueKey === uniqueKey);
@@ -140,6 +143,7 @@ export class CartService {
         selectedSize,
         selectedCrust,
         selectedExtras: selectedExtras || [],
+        notes: noteKey || undefined,
         unitPrice,
         totalPrice: unitPrice * quantity,
       });
@@ -197,6 +201,14 @@ export class CartService {
 
   openCustomizer(item: MenuItem): void {
     this.customizingItem.set(item);
+  }
+
+  openSearch(): void {
+    this.isSearchOpen.set(true);
+  }
+
+  closeSearch(): void {
+    this.isSearchOpen.set(false);
   }
 
   closeCustomizer(): void {

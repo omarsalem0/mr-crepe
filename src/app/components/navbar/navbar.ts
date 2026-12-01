@@ -1,12 +1,12 @@
 import { Component, inject, signal, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CartService } from '../../services/cart.service';
 import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-navbar',
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, RouterLink],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
 })
@@ -16,18 +16,17 @@ export class NavbarComponent implements OnInit {
   private readonly router = inject(Router);
 
   readonly isScrolled = signal<boolean>(false);
-  isMobileMenuOpen = false;
 
   ngOnInit(): void {
     if (typeof window !== 'undefined') {
-      this.isScrolled.set(window.scrollY > 20);
+      this.isScrolled.set(window.scrollY > 24);
     }
   }
 
   @HostListener('window:scroll')
   onWindowScroll(): void {
     if (typeof window !== 'undefined') {
-      this.isScrolled.set(window.scrollY > 20);
+      this.isScrolled.set(window.scrollY > 24);
     }
   }
 
@@ -35,28 +34,23 @@ export class NavbarComponent implements OnInit {
     this.themeService.toggleTheme();
   }
 
-  toggleMobileMenu(): void {
-    this.isMobileMenuOpen = !this.isMobileMenuOpen;
+  openSearch(): void {
+    this.cartService.openSearch();
   }
 
-  closeMobileMenu(): void {
-    this.isMobileMenuOpen = false;
-  }
+  scrollToSection(sectionId: string): void {
+    const doScroll = () => {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 76;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    };
 
-  openCart(): void {
-    this.closeMobileMenu();
-    this.cartService.openDrawer();
-  }
-
-  goToSearch(): void {
-    this.closeMobileMenu();
-    this.router.navigate(['/menu']).then(() => {
-      setTimeout(() => {
-        const searchInput = document.querySelector('input[placeholder*="بحث"]') as HTMLInputElement;
-        if (searchInput) {
-          searchInput.focus();
-        }
-      }, 200);
-    });
+    if (this.router.url !== '/' && !this.router.url.startsWith('/#') && !this.router.url.startsWith('/?')) {
+      this.router.navigate(['/']).then(() => setTimeout(doScroll, 120));
+    } else {
+      doScroll();
+    }
   }
 }

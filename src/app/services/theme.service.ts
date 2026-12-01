@@ -1,19 +1,21 @@
 import { Injectable, signal, effect } from '@angular/core';
 
+const THEME_STORAGE_KEY = 'mrcrepe_theme_v2';
+
 @Injectable({
   providedIn: 'root',
 })
 export class ThemeService {
-  readonly isDarkMode = signal<boolean>(false);
+  // Dark Mode (Obsidian Black + #FACC15 Yellow + Crisp White) is the default matching Crepiano aesthetic
+  readonly isDarkMode = signal<boolean>(true);
 
   constructor() {
-    // Check saved preference or system preference
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('mrcrepe_theme');
-      if (saved) {
-        this.isDarkMode.set(saved === 'dark');
-      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        this.isDarkMode.set(false); // default to light as in reference screenshot
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === 'light') {
+        this.isDarkMode.set(false);
+      } else {
+        this.isDarkMode.set(true);
       }
 
       this.applyTheme(this.isDarkMode());
@@ -21,7 +23,7 @@ export class ThemeService {
       effect(() => {
         const dark = this.isDarkMode();
         this.applyTheme(dark);
-        localStorage.setItem('mrcrepe_theme', dark ? 'dark' : 'light');
+        localStorage.setItem(THEME_STORAGE_KEY, dark ? 'dark' : 'light');
       });
     }
   }
@@ -34,11 +36,11 @@ export class ThemeService {
     if (typeof document !== 'undefined') {
       const root = document.documentElement;
       if (dark) {
-        root.classList.add('dark-theme');
+        root.classList.add('dark-theme', 'dark');
         root.setAttribute('data-theme', 'dark');
         root.setAttribute('data-bs-theme', 'dark');
       } else {
-        root.classList.remove('dark-theme');
+        root.classList.remove('dark-theme', 'dark');
         root.setAttribute('data-theme', 'light');
         root.setAttribute('data-bs-theme', 'light');
       }

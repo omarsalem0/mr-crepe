@@ -1,195 +1,192 @@
 @if (cartService.customizingItem(); as current) {
-  <div class="modal-backdrop-custom" (click)="closeModal()">
-    <div class="modal-dialog-custom" (click)="$event.stopPropagation()">
-      <div class="modal-content-custom bg-white overflow-hidden shadow-2xl">
-        
-        <!-- Mobile Drag Handle (Matching NestBurger reference) -->
-        <div class="sheet-drag-handle mx-auto my-2.5 d-sm-none"></div>
+  <div class="crm-sheet-backdrop" (click)="closeModal()">
+    <div
+      class="crm-sheet-dialog"
+      (click)="$event.stopPropagation()"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="current.name"
+    >
+      <div class="crm-sheet-content">
+        <!-- Scrollable Sheet Content -->
+        <div class="crm-sheet-scroll">
+          <!-- Top Art Showcase (Crepiano style) -->
+          <div class="crm-sheet-art">
+            <span class="crm-sheet-cat-pill font-mono-code">
+              {{ current.arabicName || current.categoryLabel }}
+            </span>
 
-        <!-- Sheet Header (Matching NestBurger reference) -->
-        <div class="sheet-header p-3 px-sm-4 pt-sm-4 d-flex justify-content-between align-items-start border-bottom">
-          <!-- Right: Item Title & QUICK ADD (RTL) -->
-          <div class="text-end">
-            <div class="quick-add-label text-uppercase text-2xs text-muted font-monospace mb-1">
-              QUICK ADD
+            <button
+              type="button"
+              class="crm-sheet-close"
+              (click)="closeModal()"
+              aria-label="إغلاق"
+            >
+              <i class="bi bi-x-lg"></i>
+            </button>
+
+            <div class="crm-sheet-plate" [class.crm-sheet-plate-pizza]="current.category === 'pizza'">
+              <img
+                [src]="current.imageUrl"
+                [alt]="current.name"
+                class="crm-sheet-plate-img"
+              />
             </div>
-            <h3 class="fw-bold font-heading mb-0 text-primary-theme fs-4">
-              {{ current.name }}
-            </h3>
-            @if (current.arabicName && current.arabicName !== current.name) {
-              <div class="text-xs text-muted font-monospace mt-0.5">
-                {{ current.arabicName }}
-              </div>
-            }
           </div>
 
-          <!-- Left: Round Close Button -->
-          <button
-            type="button"
-            class="btn-close-sheet"
-            (click)="closeModal()"
-            aria-label="إغلاق"
-          >
-            <i class="bi bi-x-lg"></i>
-          </button>
-        </div>
+          <!-- Item Info & Options -->
+          <div class="crm-sheet-body">
+            <h3 class="crm-sheet-title">{{ current.name }}</h3>
+            <p class="crm-sheet-desc">{{ current.description }}</p>
 
-        <!-- Sheet Body (Matching NestBurger reference) -->
-        <div class="sheet-body p-3 p-sm-4">
-          
-          <!-- 1. Size Selection (اختر الحجم) -->
-          @if (current.sizes && current.sizes.length > 0) {
-            <div class="sheet-section mb-3.5">
-              <div class="section-label-muted text-xs text-muted mb-2 fw-bold">
-                اختر الحجم
+            <!-- Base Price Row -->
+            <div class="crm-sheet-base-row">
+              <span class="crm-sheet-base-label">السعر الأساسي</span>
+              <div class="crm-sheet-base-price font-display-num" dir="ltr">
+                <strong>{{ calculateUnitTotal() }}</strong>
+                <span class="font-mono-code">EGP</span>
               </div>
-              <div class="row g-2">
-                @for (size of current.sizes; track size.name) {
-                  <div class="col">
+            </div>
+
+            <!-- Size Selector (for Pizzas) -->
+            @if (current.sizes && current.sizes.length > 0) {
+              <div class="crm-sheet-section">
+                <div class="crm-sheet-label">اختر الحجم</div>
+                <div class="crm-size-grid">
+                  @for (size of current.sizes; track size.name) {
                     <button
                       type="button"
-                      class="nest-size-card w-100 p-2.5 rounded-3 text-center border"
+                      class="crm-size-card"
                       [class.active]="selectedSize() === size.name"
                       (click)="selectSize(size.name)"
                     >
-                      <div class="size-letter text-xs fw-bold text-muted mb-1">{{ size.name }}</div>
-                      <div class="size-price fw-black font-heading">
-                        {{ size.price }} <span class="text-2xs fw-normal text-muted">EGP</span>
-                      </div>
+                      <span class="crm-size-name">{{ size.name }}</span>
+                      <span class="crm-size-val font-display-num" dir="ltr">
+                        {{ size.price }} <small>EGP</small>
+                      </span>
                     </button>
-                  </div>
-                }
-              </div>
-            </div>
-          }
-
-          <!-- 2. Combo Option (Matching NestBurger: خليها كومبو) -->
-          <div class="sheet-section mb-3.5">
-            <button
-              type="button"
-              class="nest-combo-box w-100 p-3 rounded-3 border d-flex justify-content-between align-items-center text-start"
-              [class.active]="isCombo()"
-              (click)="toggleCombo()"
-            >
-              <div class="d-flex align-items-center gap-2.5">
-                <div class="nest-radio-circle" [class.checked]="isCombo()">
-                  @if (isCombo()) {
-                    <div class="nest-radio-dot"></div>
                   }
                 </div>
-                <span class="fw-bold text-sm text-primary-theme">خليها كومبو (بطاطس + كولا) 25 جنيه</span>
               </div>
-              <span class="text-xs text-muted font-monospace">(+25 EGP)</span>
-            </button>
-          </div>
+            }
 
-          <!-- 3. Crepe Presentation Options (if available) -->
-          @if (current.crustOptions && current.crustOptions.length > 0) {
-            <div class="sheet-section mb-3.5">
-              <div class="section-label-muted text-xs text-muted mb-2 fw-bold">
-                طريقة التقديم
+            <!-- Crepe Presentation Options (مثلث / رول) -->
+            @if (current.crustOptions && current.crustOptions.length > 0) {
+              <div class="crm-sheet-section">
+                <div class="crm-sheet-label">طريقة التقديم</div>
+                <div class="crm-crust-list">
+                  @for (crust of current.crustOptions; track crust) {
+                    <button
+                      type="button"
+                      class="crm-crust-pill"
+                      [class.active]="selectedCrust() === crust"
+                      (click)="selectCrust(crust)"
+                    >
+                      <span>{{ crust }}</span>
+                      <i
+                        class="bi"
+                        [class.bi-check-circle-fill]="selectedCrust() === crust"
+                        [class.bi-circle]="selectedCrust() !== crust"
+                      ></i>
+                    </button>
+                  }
+                </div>
               </div>
-              <div class="d-flex flex-column gap-2">
-                @for (crust of current.crustOptions; track crust) {
+            }
+
+            <!-- Collapsible Extras Accordion (Yellow outline matching Crepiano screenshot) -->
+            @if (current.availableExtras && current.availableExtras.length > 0) {
+              <div class="crm-sheet-section">
+                <div class="crm-accordion">
                   <button
                     type="button"
-                    class="nest-option-pill w-100 p-2.5 px-3 rounded-3 border d-flex justify-content-between align-items-center"
-                    [class.active]="selectedCrust() === crust"
-                    (click)="selectCrust(crust)"
+                    class="crm-accordion-btn"
+                    (click)="toggleExtrasAccordion()"
                   >
-                    <span class="text-sm fw-bold text-primary-theme">{{ crust }}</span>
-                    <i class="bi" [class.bi-check-circle-fill]="selectedCrust() === crust" [class.bi-circle]="selectedCrust() !== crust"></i>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="fw-bold">إضافات إكسترا</span>
+                      <span class="text-muted text-xs">(اختياري)</span>
+                      @if (selectedExtras().length > 0) {
+                        <span class="crm-extras-badge">+{{ selectedExtras().length }}</span>
+                      }
+                    </div>
+                    <i
+                      class="bi text-brand-yellow"
+                      [class.bi-caret-down-fill]="!isExtrasOpen()"
+                      [class.bi-caret-up-fill]="isExtrasOpen()"
+                    ></i>
                   </button>
-                }
-              </div>
-            </div>
-          }
 
-          <!-- 4. Extra Add-ons Accordion (إضافات إكسترا اختيارية) -->
-          @if (current.availableExtras && current.availableExtras.length > 0) {
-            <div class="sheet-section mb-3.5">
-              <div class="nest-accordion-wrapper rounded-3 border overflow-hidden">
+                  @if (isExtrasOpen()) {
+                    <div class="crm-accordion-list">
+                      @for (extra of current.availableExtras; track extra.name) {
+                        <button
+                          type="button"
+                          class="crm-extra-row"
+                          [class.active]="isExtraSelected(extra.name)"
+                          (click)="toggleExtra(extra)"
+                        >
+                          <div class="d-flex align-items-center gap-2">
+                            <i
+                              class="bi"
+                              [class.bi-check-square-fill]="isExtraSelected(extra.name)"
+                              [class.bi-square]="!isExtraSelected(extra.name)"
+                            ></i>
+                            <span>{{ extra.name }}</span>
+                          </div>
+                          <span class="font-mono-code text-xs">+{{ extra.price }} EGP</span>
+                        </button>
+                      }
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+
+            <!-- Optional Kitchen Notes -->
+            <div class="crm-sheet-section">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="crm-sheet-label mb-0">ملاحظة (اختياري)</span>
+                <span class="text-muted text-2xs">مثلاً: بدون مخلل، تزويد صوص</span>
+              </div>
+              <textarea
+                rows="2"
+                class="crm-note-input"
+                placeholder="اكتب أي تعديل على طلبك..."
+                [ngModel]="notes()"
+                (ngModelChange)="notes.set($event)"
+              ></textarea>
+            </div>
+
+            <!-- Quantity Stepper -->
+            <div class="crm-qty-row">
+              <span class="crm-sheet-label mb-0">الكمية</span>
+              <div class="crm-qty-box">
+                <button type="button" class="crm-qty-btn" (click)="increaseQty()" aria-label="زيادة">+</button>
+                <span class="crm-qty-val font-display-num">{{ quantity() }}</span>
                 <button
                   type="button"
-                  class="nest-accordion-header w-100 p-3 d-flex justify-content-between align-items-center border-0 bg-transparent"
-                  (click)="toggleExtrasAccordion()"
+                  class="crm-qty-btn"
+                  (click)="decreaseQty()"
+                  [disabled]="quantity() <= 1"
+                  aria-label="تقليل"
                 >
-                  <div class="d-flex align-items-center gap-2">
-                    <i class="bi text-warning" [class.bi-caret-down-fill]="!isExtrasOpen()" [class.bi-caret-up-fill]="isExtrasOpen()"></i>
-                    <span class="fw-bold text-sm text-primary-theme">إضافات إكسترا</span>
-                    <span class="text-2xs text-muted">(اختياري)</span>
-                  </div>
-                  @if (selectedExtras().length > 0) {
-                    <span class="badge bg-brand-yellow text-black text-2xs fw-bold">
-                      +{{ selectedExtras().length }} محدد
-                    </span>
-                  }
+                  -
                 </button>
-
-                @if (isExtrasOpen()) {
-                  <div class="nest-accordion-body p-3 pt-0 d-flex flex-column gap-2 border-top">
-                    @for (extra of current.availableExtras; track extra.name) {
-                      <button
-                        type="button"
-                        class="nest-extra-item w-100 p-2 px-2.5 rounded-2 border d-flex justify-content-between align-items-center"
-                        [class.active]="isExtraSelected(extra.name)"
-                        (click)="toggleExtra(extra)"
-                      >
-                        <div class="d-flex align-items-center gap-2">
-                          <i class="bi" [class.bi-check-square-fill]="isExtraSelected(extra.name)" [class.bi-square]="!isExtraSelected(extra.name)"></i>
-                          <span class="text-xs fw-semibold">{{ extra.name }}</span>
-                        </div>
-                        <span class="text-2xs fw-bold text-muted">+{{ extra.price }} EGP</span>
-                      </button>
-                    }
-                  </div>
-                }
               </div>
             </div>
-          }
-
-          <!-- 5. Quantity Stepper Row (Matching NestBurger reference) -->
-          <div class="sheet-section mb-3 py-1 d-flex justify-content-between align-items-center">
-            <span class="text-muted fw-bold text-sm">الكمية</span>
-            <div class="nest-stepper-box d-flex align-items-center rounded-3 p-1">
-              <button
-                type="button"
-                class="btn-step"
-                (click)="increaseQty()"
-                aria-label="زيادة"
-              >
-                +
-              </button>
-              <span class="step-value px-3 fw-black font-heading">{{ quantity() }}</span>
-              <button
-                type="button"
-                class="btn-step"
-                (click)="decreaseQty()"
-                [disabled]="quantity() <= 1"
-                aria-label="تقليل"
-              >
-                -
-              </button>
-            </div>
           </div>
-
         </div>
 
-        <!-- Sheet Footer CTA: Yellow Pill Button (Matching NestBurger reference) -->
-        <div class="sheet-footer p-3 p-sm-4 border-top">
-          <button
-            type="button"
-            class="btn btn-brand-yellow w-100 py-3 rounded-pill fw-black font-heading fs-5 shadow d-flex justify-content-center align-items-center gap-2"
-            (click)="addToCart()"
-          >
-            @if (current.sizes && current.sizes.length > 0 && !selectedSize()) {
-              <span>اختار الحجم الأول</span>
-            } @else {
-              <span>أضف للسلة ({{ calculateGrandTotal() }} ج.م)</span>
-            }
+        <!-- Sticky Bottom Yellow CTA Bar (with embedded price badge) -->
+        <div class="crm-sheet-footer">
+          <button type="button" class="crm-sheet-submit" (click)="addToCart()">
+            <span class="crm-sheet-submit-label">أضف للسلة</span>
+            <span class="crm-sheet-submit-price font-display-num" dir="ltr">
+              {{ calculateGrandTotal() }} <small>EGP</small>
+            </span>
           </button>
         </div>
-
       </div>
     </div>
   </div>

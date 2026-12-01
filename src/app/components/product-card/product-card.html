@@ -1,76 +1,68 @@
-<div class="vertical-food-card card h-100 position-relative d-flex flex-column" (click)="openCustomize()">
-  <!-- Top Image Container -->
-  <div class="card-image-wrapper position-relative overflow-hidden">
-    <img
-      [src]="item.imageUrl"
-      [alt]="item.name"
-      class="food-img w-100 h-100 object-fit-cover"
-      loading="lazy"
-    />
-  </div>
+<article
+  class="crm-card"
+  [class.is-added]="isJustAdded()"
+  [class.is-pizza]="item.category === 'pizza'"
+  (click)="openCustomize()"
+>
+  <!-- Top radial yellow glow aura -->
+  <span class="crm-card-glow" aria-hidden="true"></span>
 
-  <!-- Card Body (تحتها الكلام والأسعار والزر) -->
-  <div class="card-body p-3 d-flex flex-column justify-content-between flex-grow-1">
-    <div>
-      <!-- Food Name (Arabic primary, English secondary) -->
-      <h3 class="card-title-ar fw-bold font-heading mb-1 text-primary-theme">
-        {{ item.name }}
-      </h3>
-      @if (item.arabicName && item.arabicName !== item.name) {
-        <div class="card-title-en text-2xs text-muted mb-2 font-monospace">
-          {{ item.arabicName }}
-        </div>
+  <!-- Floating circular plate popping above card top edge -->
+  <button
+    type="button"
+    class="crm-plate-btn"
+    (click)="openCustomize(); $event.stopPropagation()"
+    [attr.aria-label]="'تفاصيل ' + item.name"
+  >
+    <span class="crm-plate" [class.crm-plate-pizza]="item.category === 'pizza'">
+      <img
+        [src]="item.imageUrl"
+        [alt]="item.name"
+        class="crm-plate-img"
+        loading="lazy"
+        decoding="async"
+      />
+    </span>
+  </button>
+
+  <!-- Card Body -->
+  <div class="crm-card-body">
+    <div class="crm-card-top">
+      @if (item.sizes && item.sizes.length > 0) {
+        <span class="crm-mini-chip">{{ item.sizes.length }} أحجام</span>
+      } @else if (item.badge) {
+        <span class="crm-mini-chip">{{ item.badge }}</span>
       }
 
-      <!-- Description / Ingredients -->
-      <p class="card-description text-secondary text-xs mb-2">
-        {{ item.description }}
-      </p>
+      <h4 class="crm-name">{{ item.name }}</h4>
+      <p class="crm-desc">{{ item.description }}</p>
     </div>
 
-    <div class="mt-auto">
-      <!-- Price & Sizes Row with generous breathing room -->
-      <div class="card-pricing-strip mb-3 pt-2.5 border-top border-theme">
-        @if (item.sizes && item.sizes.length > 0) {
-          <!-- Multi-size display: clean spaced badges -->
-          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
-            <span class="text-xs text-muted fw-bold">الأسعار:</span>
-            <div class="d-flex align-items-center gap-2 flex-wrap">
-              @for (s of item.sizes; track s.name) {
-                <span class="size-pill-tag">
-                  <span class="size-name">{{ s.name }}:</span>
-                  <strong class="size-val">{{ s.price }}</strong>
-                  <span class="size-cur">ج.م</span>
-                </span>
-              }
-            </div>
-          </div>
-        } @else {
-          <!-- Single price display -->
-          <div class="d-flex align-items-baseline gap-1">
-            <span class="price-val fs-4 fw-black font-heading text-primary-theme">{{ item.price }}</span>
-            <span class="price-cur text-xs fw-bold text-muted">ج.م</span>
-          </div>
-        }
+    <!-- Bottom Price & Circular Yellow Quick-Add Row -->
+    <div class="crm-price-row">
+      <div class="crm-price-col">
+        <div class="crm-price-label">
+          {{ item.sizes && item.sizes.length > 0 ? 'يبدأ من' : 'السعر' }}
+        </div>
+        <div class="crm-price" dir="ltr">
+          <span class="crm-price-num font-display-num">{{ item.price }}</span>
+          <span class="crm-price-cur font-mono-code">EGP</span>
+        </div>
       </div>
 
-      <!-- Signature Yellow Pill Button with clear top separation -->
-      <div class="pt-1.5">
-        <button
-          type="button"
-          class="btn btn-card-add-pill w-100 py-2.5 rounded-pill fw-black font-heading d-flex align-items-center justify-content-center gap-2"
-          [class.btn-just-added]="isJustAdded()"
-          (click)="onQuickAdd($event)"
-        >
-          @if (isJustAdded()) {
-            <i class="bi bi-check-lg fs-5"></i>
-            <span>تمت الإضافة!</span>
-          } @else {
-            <i class="bi bi-plus-lg fs-5"></i>
-            <span>أضف للسلة</span>
-          }
-        </button>
-      </div>
+      <button
+        type="button"
+        class="crm-add"
+        [class.is-added-btn]="isJustAdded()"
+        (click)="onQuickAdd($event)"
+        [attr.aria-label]="'أضف ' + item.name + ' للسلة'"
+      >
+        @if (isJustAdded()) {
+          <i class="bi bi-check-lg"></i>
+        } @else {
+          <i class="bi bi-plus-lg"></i>
+        }
+      </button>
     </div>
   </div>
-</div>
+</article>

@@ -1,27 +1,21 @@
 @if (cartService.totalItemsCount() > 0) {
-  <aside class="floating-cart-pill-container" aria-label="سلة الطلبات العائمة">
+  <aside class="cr-floating-cart-wrap" aria-label="سلة الطلبات">
     <button
       type="button"
-      class="floating-cart-pill btn shadow-2xl"
+      class="cr-floating-cart-pill"
       (click)="openCart()"
       aria-label="عرض سلة الطلبات"
     >
-      <!-- Total Price -->
-      <span class="pill-price font-monospace fw-bolder">
-        {{ cartService.total() }} <span class="pill-currency">EGP</span>
-      </span>
+      <div class="cr-floating-cart-text">
+        <span class="cr-floating-cart-label">السلة</span>
+        <span class="cr-floating-cart-price font-display-num" dir="ltr">
+          {{ cartService.total() }} <small>EGP</small>
+        </span>
+      </div>
 
-      <span class="pill-divider">|</span>
-
-      <!-- Label -->
-      <span class="pill-label font-heading fw-black">
-        السلة
-      </span>
-
-      <!-- Cart Icon & Count Circle -->
-      <div class="pill-icon-circle">
+      <div class="cr-floating-cart-circle">
         <i class="bi bi-cart3"></i>
-        <span class="pill-badge-qty">{{ cartService.totalItemsCount() }}</span>
+        <span class="cr-floating-cart-badge font-display-num">{{ cartService.totalItemsCount() }}</span>
       </div>
     </button>
   </aside>

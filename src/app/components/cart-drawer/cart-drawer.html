@@ -78,7 +78,9 @@
               <img
                 [src]="item.item.imageUrl"
                 [alt]="item.item.name"
-                class="cart-item-thumb rounded-2 object-fit-cover"
+                class="cart-item-thumb rounded-circle"
+                [class.object-fit-cover]="item.item.category === 'pizza'"
+                [class.object-fit-contain]="item.item.category !== 'pizza'"
               />
 
               <!-- Item Details -->
@@ -109,6 +111,9 @@
                   }
                   @for (extra of item.selectedExtras; track extra.name) {
                     <span class="badge cart-option-badge-warning border text-2xs">+{{ extra.name }}</span>
+                  }
+                  @if (item.notes) {
+                    <span class="badge cart-option-badge border text-2xs">ملاحظة: {{ item.notes }}</span>
                   }
                 </div>
 

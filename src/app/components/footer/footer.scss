@@ -1,42 +1,97 @@
-.footer-section {
-  border-top: 3px solid var(--brand-yellow);
+.cr-footer {
+  background-color: #09090B;
+  color: #FAFAFA;
+  border-top: 1px solid rgba(250, 204, 21, 0.16);
+  padding: 2rem 0 2.5rem;
 }
 
-.footer-call-circle {
-  width: 50px;
-  height: 50px;
+.cr-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 1rem;
+
+  @media (min-width: 992px) {
+    padding: 0 2.5rem;
+  }
 }
 
-.brand-logo-mark-sm {
-  width: 40px;
-  height: 40px;
+.cr-footer-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    align-items: center;
+  }
 }
 
-.social-circle {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: #262626;
+.cr-footer-brand {
   display: flex;
   align-items: center;
-  justify-content: center;
-  transition: all 0.2s;
-  text-decoration: none;
+  gap: 0.85rem;
+}
 
-  &:hover {
-    background-color: var(--brand-yellow);
-    color: var(--brand-black) !important;
-    transform: translateY(-2px);
+.cr-footer-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--brand-yellow);
+  background: #FFFFFF;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.26);
   }
 }
 
-.footer-link {
-  color: #a1a1aa;
+.cr-footer-title {
+  font-family: var(--font-arabic);
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: #FAFAFA;
+}
+
+.cr-footer-sub {
+  font-size: 0.76rem;
+  color: #A1A1AA;
+}
+
+.cr-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.cr-footer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 9999px;
+  background-color: #18181B;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #FAFAFA;
+  font-size: 0.8rem;
+  font-weight: 700;
   text-decoration: none;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
 
   &:hover {
+    border-color: var(--brand-yellow);
     color: var(--brand-yellow);
-    padding-right: 4px;
   }
+}
+
+.cr-footer-copy {
+  font-size: 0.74rem;
+  color: #71717A;
+  padding-inline-start: 0.35rem;
 }

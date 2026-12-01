@@ -27,6 +27,7 @@ export interface CartItem {
   selectedSize?: string;
   selectedCrust?: string;
   selectedExtras?: { name: string; price: number }[];
+  notes?: string;
   unitPrice: number;
   totalPrice: number;
 }

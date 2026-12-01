@@ -5,6 +5,7 @@ import { FooterComponent } from './components/footer/footer';
 import { CartDrawerComponent } from './components/cart-drawer/cart-drawer';
 import { ProductCustomizeModalComponent } from './components/product-customize-modal/product-customize-modal';
 import { MobileFloatingCartComponent } from './components/mobile-floating-cart/mobile-floating-cart';
+import { SearchModalComponent } from './components/search-modal/search-modal';
 import { ToastComponent } from './components/toast/toast';
 
 @Component({
@@ -16,6 +17,7 @@ import { ToastComponent } from './components/toast/toast';
     CartDrawerComponent,
     ProductCustomizeModalComponent,
     MobileFloatingCartComponent,
+    SearchModalComponent,
     ToastComponent,
   ],
   templateUrl: './app.html',

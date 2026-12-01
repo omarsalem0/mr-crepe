@@ -1,0 +1,65 @@
+@if (cartService.isSearchOpen()) {
+  <div class="cr-search-backdrop" (click)="close()">
+    <div class="cr-search-dialog" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-label="ابحث في المنيو">
+      <!-- Top Search Input Row -->
+      <div class="cr-search-input-row">
+        <i class="bi bi-search cr-search-icon"></i>
+        <input
+          #searchInput
+          type="text"
+          class="cr-search-input"
+          placeholder="ابحث عن صنف... (كريب استربس، بيتزا مشكل، مهند...)"
+          [ngModel]="query()"
+          (ngModelChange)="query.set($event)"
+          (keydown.escape)="close()"
+        />
+        <button type="button" class="cr-search-close" (click)="close()" aria-label="إغلاق البحث">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <!-- Results Body -->
+      <div class="cr-search-body">
+        @if (!query().trim()) {
+          <div class="cr-search-empty">
+            ابدأ الكتابة عشان تلاقي طلبك بسرعة.
+          </div>
+        } @else if (results().length === 0) {
+          <div class="cr-search-empty">
+            مفيش أصناف مطابقة لـ "<strong>{{ query() }}</strong>"
+          </div>
+        } @else {
+          <div class="cr-search-list">
+            @for (item of results(); track item.id) {
+              <div class="cr-search-item" (click)="selectItem(item)">
+                <img
+                  [src]="item.imageUrl"
+                  [alt]="item.name"
+                  class="cr-search-thumb"
+                  [class.cr-search-thumb-round]="item.category === 'pizza'"
+                />
+                <div class="cr-search-info">
+                  <div class="cr-search-title">{{ item.name }}</div>
+                  <div class="cr-search-sub">{{ item.categoryLabel }} · {{ item.description }}</div>
+                </div>
+                <div class="cr-search-right">
+                  <span class="cr-search-price font-display-num" dir="ltr">
+                    {{ item.price }} <small>EGP</small>
+                  </span>
+                  <button
+                    type="button"
+                    class="cr-search-add"
+                    (click)="quickAdd($event, item)"
+                    [attr.aria-label]="'أضف ' + item.name"
+                  >
+                    <i class="bi bi-plus-lg"></i>
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}

@@ -1,271 +1,482 @@
-.modal-backdrop-custom {
+.crm-sheet-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.72) !important;
-  backdrop-filter: blur(6px);
   z-index: 1080;
+  background-color: rgba(0, 0, 0, 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  animation: crmFadeIn 0.2s ease-out;
+
+  @media (min-width: 576px) {
+    align-items: center;
+    padding: 1rem;
+  }
+}
+
+.crm-sheet-dialog {
+  width: 100%;
+  max-width: 520px;
+  animation: crmSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+
+  @media (min-width: 576px) {
+    animation: crmPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.crm-sheet-content {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 26px 26px 0 0;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+
+  @media (min-width: 576px) {
+    border-radius: 28px;
+    max-height: 90vh;
+  }
+}
+
+.crm-sheet-scroll {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Top Showcase Art Banner */
+.crm-sheet-art {
+  position: relative;
+  padding: 2rem 1.25rem 1.5rem;
+  background: radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.16), transparent 72%),
+    var(--bg-card-inner);
+  border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
-  animation: fadeIn 0.2s ease-out;
 }
 
-.modal-dialog-custom {
-  width: 100%;
-  max-width: 480px;
-  position: relative;
-  z-index: 1081;
-}
-
-.modal-content-custom {
-  max-height: 90vh;
-  display: flex;
-  flex-direction: column;
-  background-color: var(--bg-card) !important;
-  color: var(--text-primary) !important;
-  border-radius: 24px !important;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5) !important;
-  border: 1px solid var(--border-color);
-}
-
-.sheet-drag-handle {
-  width: 44px;
-  height: 5px;
+.crm-sheet-cat-pill {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand-yellow);
+  background: rgba(250, 204, 21, 0.12);
+  border: 1px solid rgba(250, 204, 21, 0.38);
   border-radius: 9999px;
-  background-color: var(--border-color);
-  opacity: 0.8;
+  padding: 0.25rem 0.75rem;
+  max-width: 65%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.sheet-header, .sheet-footer {
-  background-color: var(--bg-card) !important;
-  border-color: var(--border-color) !important;
-  color: var(--text-primary) !important;
-}
-
-.sheet-body {
-  overflow-y: auto;
-  flex: 1;
-  background-color: var(--bg-card) !important;
-}
-
-.btn-close-sheet {
-  background: var(--bg-card-inner);
-  border: 1px solid var(--border-color);
-  color: var(--text-muted);
+.crm-sheet-close {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
   width: 34px;
   height: 34px;
   border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  cursor: pointer;
   transition: all 0.2s;
 
   &:hover {
     background-color: var(--brand-yellow);
-    color: #171717;
+    color: #09090B;
     border-color: var(--brand-yellow);
   }
 }
 
-/* 1. Size Pill Cards (Matching NestBurger) */
-.nest-size-card {
-  background-color: var(--bg-card-inner);
-  border: 1.5px solid var(--border-color) !important;
-  color: var(--text-primary);
-  transition: all 0.2s ease;
-
-  .size-letter {
-    letter-spacing: 0.04em;
-  }
-
-  .size-price {
-    font-size: 1.1rem;
-    color: var(--text-primary);
-  }
-
-  &:hover {
-    border-color: var(--brand-yellow) !important;
-  }
-
-  &.active {
-    background-color: #FFF9E6 !important;
-    border-color: var(--brand-yellow) !important;
-    box-shadow: 0 2px 8px rgba(250, 204, 21, 0.25);
-
-    .size-price {
-      color: #9A6700;
-    }
-    .size-letter {
-      color: #171717;
-      font-weight: 800;
-    }
-  }
-}
-
-:host-context([data-theme="dark"]) .nest-size-card.active,
-:host-context([data-bs-theme="dark"]) .nest-size-card.active,
-.dark-theme .nest-size-card.active {
-  background-color: #242018 !important;
-  border-color: var(--brand-yellow) !important;
-
-  .size-price {
-    color: var(--brand-yellow);
-  }
-  .size-letter {
-    color: #F7F3EA;
-  }
-}
-
-/* 2. Combo Box */
-.nest-combo-box {
-  background-color: var(--bg-card-inner);
-  border: 1.5px solid var(--border-color) !important;
-  transition: all 0.2s ease;
-
-  &:hover {
-    border-color: var(--brand-yellow) !important;
-  }
-
-  &.active {
-    background-color: #FFF9E6 !important;
-    border-color: var(--brand-yellow) !important;
-  }
-}
-
-:host-context([data-theme="dark"]) .nest-combo-box.active,
-:host-context([data-bs-theme="dark"]) .nest-combo-box.active,
-.dark-theme .nest-combo-box.active {
-  background-color: #242018 !important;
-  border-color: var(--brand-yellow) !important;
-}
-
-.nest-radio-circle {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 2px solid var(--border-color);
-  background-color: var(--bg-card);
+.crm-sheet-plate {
+  width: 190px;
+  height: 190px;
   display: flex;
   align-items: center;
   justify-content: center;
 
-  &.checked {
-    border-color: var(--brand-yellow);
-    background-color: var(--brand-yellow);
+  @media (min-width: 576px) {
+    width: 215px;
+    height: 215px;
   }
 
-  .nest-radio-dot {
-    width: 8px;
-    height: 8px;
+  &.crm-sheet-plate-pizza {
     border-radius: 50%;
-    background-color: #171717;
+    overflow: hidden;
+    padding: 5px;
+    background: #141418;
+    border: 2.5px solid rgba(250, 204, 21, 0.45);
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.55);
+
+    .crm-sheet-plate-img {
+      border-radius: 50%;
+      object-fit: cover;
+      filter: none;
+    }
   }
 }
 
-/* 3. Option Pills */
-.nest-option-pill {
-  background-color: var(--bg-card-inner);
-  border: 1px solid var(--border-color) !important;
+.crm-sheet-plate-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.55));
+  animation: crmSheetPlateIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Details Body */
+.crm-sheet-body {
+  padding: 1.25rem;
+
+  @media (min-width: 576px) {
+    padding: 1.5rem;
+  }
+}
+
+.crm-sheet-title {
+  font-family: var(--font-arabic);
+  font-weight: 900;
+  font-size: 1.4rem;
   color: var(--text-primary);
+  margin: 0 0 0.35rem;
+}
+
+.crm-sheet-desc {
+  font-family: var(--font-arabic-body);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0 0 1rem;
+  line-height: 1.5;
+}
+
+.crm-sheet-base-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px dashed var(--border-dashed);
+}
+
+.crm-sheet-base-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.crm-sheet-base-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  color: var(--text-primary);
+
+  strong {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--brand-yellow);
+  }
+
+  span {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+}
+
+.crm-sheet-section {
+  margin-bottom: 1rem;
+}
+
+.crm-sheet-label {
+  font-family: var(--font-arabic);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+/* Size Cards */
+.crm-size-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55rem;
+}
+
+.crm-size-card {
+  background-color: var(--bg-card-inner);
+  border: 1.5px solid var(--border-color);
+  border-radius: 14px;
+  padding: 0.65rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: rgba(250, 204, 21, 0.5);
+  }
+
+  &.active {
+    background-color: rgba(250, 204, 21, 0.14);
+    border-color: var(--brand-yellow);
+    box-shadow: 0 4px 14px rgba(250, 204, 21, 0.2);
+
+    .crm-size-name {
+      color: var(--brand-yellow);
+    }
+  }
+}
+
+.crm-size-name {
+  font-family: var(--font-arabic);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.crm-size-val {
+  font-size: 1.05rem;
+  font-weight: 700;
+
+  small {
+    font-size: 0.65rem;
+    opacity: 0.75;
+  }
+}
+
+/* Presentation Pills */
+.crm-crust-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.crm-crust-pill {
+  background-color: var(--bg-card-inner);
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0.6rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-arabic);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
   transition: all 0.2s ease;
 
   &.active {
-    border-color: var(--brand-yellow) !important;
-    background-color: rgba(250, 204, 21, 0.12) !important;
-
-    i {
-      color: #ca8a04;
-    }
+    background-color: rgba(250, 204, 21, 0.14);
+    border-color: var(--brand-yellow);
+    color: var(--brand-yellow);
   }
 }
 
-/* 4. Accordion */
-.nest-accordion-wrapper {
+/* Accordion (Yellow Border matching Crepiano reference) */
+.crm-accordion {
+  border: 1.5px solid rgba(250, 204, 21, 0.55);
+  border-radius: 14px;
   background-color: var(--bg-card-inner);
-  border-color: var(--border-color) !important;
+  overflow: hidden;
 }
 
-.nest-extra-item {
-  background-color: var(--bg-card);
-  border-color: var(--border-color) !important;
+.crm-accordion-btn {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: none;
+  background: transparent;
   color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-arabic);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.crm-extras-badge {
+  background-color: var(--brand-yellow);
+  color: #09090B;
+  border-radius: 9999px;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.crm-accordion-list {
+  padding: 0.5rem 0.75rem 0.75rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.crm-extra-row {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
 
   &.active {
-    border-color: var(--brand-yellow) !important;
-    background-color: rgba(250, 204, 21, 0.12) !important;
-    i { color: #ca8a04; }
+    border-color: var(--brand-yellow);
+    background-color: rgba(250, 204, 21, 0.14);
+
+    i {
+      color: var(--brand-yellow);
+    }
   }
 }
 
-/* 5. Stepper (Matching NestBurger) */
-.nest-stepper-box {
+/* Note Textarea */
+.crm-note-input {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card-inner);
+  color: var(--text-primary);
+  padding: 0.65rem 0.9rem;
+  font-family: var(--font-arabic);
+  font-size: 0.85rem;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s;
+
+  &::placeholder {
+    color: var(--text-muted);
+  }
+
+  &:focus {
+    border-color: var(--brand-yellow);
+  }
+}
+
+/* Quantity Stepper */
+.crm-qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.5rem;
+}
+
+.crm-qty-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
   background-color: var(--bg-card-inner);
   border: 1px solid var(--border-color);
+  border-radius: 9999px;
+  padding: 0.2rem 0.35rem;
+}
 
-  .btn-step {
-    background: transparent;
-    border: none;
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
-    font-weight: 900;
-    color: var(--text-primary);
-    transition: all 0.15s;
+.crm-qty-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  font-weight: 900;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
 
-    &:hover:not(:disabled) {
-      background-color: var(--brand-yellow);
-      color: #171717;
-    }
-
-    &:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-    }
+  &:hover:not(:disabled) {
+    background-color: var(--brand-yellow);
+    color: #09090B;
   }
 
-  .step-value {
-    min-width: 24px;
-    text-align: center;
-    font-size: 1.1rem;
-    color: var(--text-primary);
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
   }
 }
 
-/* Mobile Bottom Sheet Styles (Under 576px, matching NestBurger reference image) */
-@media (max-width: 575.98px) {
-  .modal-backdrop-custom {
-    align-items: flex-end !important;
-    padding: 0 !important;
+.crm-qty-val {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* Sticky Bottom CTA */
+.crm-sheet-footer {
+  padding: 0.9rem 1.25rem 1.15rem;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+}
+
+.crm-sheet-submit {
+  width: 100%;
+  border: none;
+  border-radius: 9999px;
+  background-color: var(--brand-yellow);
+  color: #09090B;
+  padding: 0.7rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-arabic);
+  font-weight: 900;
+  font-size: 1.05rem;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(250, 204, 21, 0.38);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    background-color: #fde047;
+    transform: translateY(-1px);
   }
 
-  .modal-dialog-custom {
-    max-width: 100% !important;
-    margin: 0 !important;
-  }
-
-  .modal-content-custom {
-    border-radius: 28px 28px 0 0 !important;
-    max-height: 85vh !important;
-    animation: slideUpSheet 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  &:active {
+    transform: scale(0.98);
   }
 }
 
-@keyframes slideUpSheet {
-  from {
-    transform: translateY(100%);
-  }
-  to {
-    transform: translateY(0);
+.crm-sheet-submit-price {
+  background-color: rgba(9, 9, 11, 0.12);
+  color: #09090B;
+  border-radius: 9999px;
+  padding: 0.28rem 0.85rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+
+  small {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
   }
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
+@keyframes crmFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes crmSlideUp { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
+@keyframes crmPopIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+@keyframes crmSheetPlateIn { from { opacity: 0; transform: scale(0.86) rotate(-14deg); } to { opacity: 1; transform: scale(1) rotate(0deg); } }

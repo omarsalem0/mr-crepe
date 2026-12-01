@@ -1,297 +1,522 @@
-.sticky-category-bar {
-  position: sticky;
-  top: 72px;
-  z-index: 1020;
-  height: 64px;
-  display: flex;
-  align-items: center;
-  background-color: var(--bg-header);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border-color);
-  transition: background-color 0.25s ease, border-color 0.25s ease;
-  overflow-x: clip;
-  max-width: 100%;
+/* 4. MENU INTRO & CATEGORY TILES */
+.cr-menu-section {
+  padding-top: 3rem;
+  padding-bottom: 2rem;
+
+  @media (min-width: 768px) {
+    padding-top: 4.5rem;
+  }
 }
 
-:host-context([data-theme="dark"]),
-:host-context([data-bs-theme="dark"]),
-.dark-theme .sticky-category-bar {
-  background-color: rgba(19, 18, 17, 0.94);
-  border-bottom: 1px solid #272522;
+.cr-menu-intro {
+  margin-bottom: 2.25rem;
 }
 
-.category-pills-scroll-container {
+.cr-menu-h2 {
+  font-size: clamp(2.1rem, 6.5vw, 3.8rem);
+  color: var(--text-primary);
+  margin: 0 0 0.5rem;
+  line-height: 1.1;
+}
+
+.cr-menu-sub {
+  font-family: var(--font-arabic-body);
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.crm-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.6rem 0.75rem;
+  padding-top: 1.8rem;
+  margin-bottom: 3.5rem;
+
+  @media (min-width: 576px) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem 1rem;
+  }
+
+  @media (min-width: 992px) {
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2.5rem 0.85rem;
+  }
+}
+
+.crm-tile {
+  position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
-  overflow-x: auto;
+  text-align: center;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+  padding: 0 0.55rem 0.9rem;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+
+  &:hover,
+  &.is-active {
+    transform: translateY(-4px);
+    border-color: rgba(250, 204, 21, 0.6);
+    box-shadow: 0 18px 34px -18px rgba(250, 204, 21, 0.45);
+
+    .crm-tile-plate img {
+      transform: rotate(28deg) scale(1.06);
+    }
+  }
+}
+
+.crm-tile-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 10%, rgba(250, 204, 21, 0.14), transparent 65%);
+  pointer-events: none;
+}
+
+.crm-live {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #22C55E;
+  box-shadow: 0 0 8px #22C55E;
+  animation: crPulse 1.6s ease-in-out infinite;
+}
+
+.crm-tile-plate {
+  width: 78%;
+  max-width: 92px;
+  aspect-ratio: 1 / 1;
+  margin-top: -24%;
+  margin-bottom: 0.5rem;
+  display: block;
+  position: relative;
+  z-index: 2;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+
+  &.crm-tile-plate-pizza {
+    border-radius: 50%;
+    overflow: hidden;
+    padding: 3px;
+    background: #141418;
+    border: 2px solid rgba(250, 204, 21, 0.45);
+
+    img {
+      border-radius: 50%;
+      object-fit: cover;
+      filter: none;
+    }
+  }
+}
+
+.crm-tile-name {
+  font-family: var(--font-arabic);
+  font-weight: 800;
+  font-size: 0.86rem;
+  color: var(--text-primary);
+  margin-bottom: 0.15rem;
+}
+
+.crm-tile-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+/* 5. SECTION HEADERS (Ghost Outlined English Text + Floating Hero Plate) */
+.crm-sec {
+  margin-bottom: 4.5rem;
+  scroll-margin-top: 138px;
+}
+
+.crm-head {
+  position: relative;
+  overflow: hidden;
+  padding: 2.2rem 0 2.4rem;
+  margin-bottom: 2rem;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to left, rgba(250, 204, 21, 0.4), var(--border-color), transparent);
+  }
+}
+
+.crm-ghost {
+  position: absolute;
+  bottom: -0.15em;
+  left: 50%;
+  transform: translateX(-50%);
   white-space: nowrap;
-  -webkit-overflow-scrolling: touch;
+  font-weight: 800;
+  font-size: clamp(3.8rem, 15vw, 11.5rem);
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ghost-stroke);
+  pointer-events: none;
+  user-select: none;
+  text-transform: uppercase;
+  z-index: 0;
+}
+
+.crm-head-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.crm-head-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: 0.4rem;
+}
+
+.crm-head-line {
+  width: 24px;
+  height: 2px;
+  background-color: var(--brand-yellow);
+  border-radius: 2px;
+}
+
+.crm-head-title {
+  font-size: clamp(2.6rem, 8.5vw, 5.2rem);
+  color: var(--text-primary);
+  margin: 0 0 0.65rem;
+  line-height: 0.98;
+}
+
+.crm-head-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.crm-chip {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  border-radius: 9999px;
+  padding: 0.28rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+
+  strong {
+    color: var(--brand-yellow);
+  }
+}
+
+/* Offers Starburst */
+.crm-burst-wrap {
+  position: relative;
+  width: 105px;
+  height: 105px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (min-width: 768px) {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+.crm-burst-svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--brand-yellow);
+  animation: crmSpinSlow 24s linear infinite;
+}
+
+.crm-burst-text {
+  position: absolute;
+  text-align: center;
+  color: #09090B;
+  font-size: 1.05rem;
+  line-height: 1.05;
+
+  small {
+    display: block;
+    font-size: 0.65rem;
+    opacity: 0.8;
+  }
+
+  @media (min-width: 768px) {
+    font-size: 1.3rem;
+  }
+}
+
+/* Floating Hero Plate in Section Header */
+.crm-hplate-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (min-width: 768px) {
+    width: 165px;
+    height: 165px;
+  }
+}
+
+.crm-hplate-glow {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.26), transparent 68%);
+  pointer-events: none;
+}
+
+.crm-hplate-frame {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  animation: crConeFloat 5s ease-in-out infinite;
+
+  &.crm-hplate-pizza {
+    border-radius: 50%;
+    overflow: hidden;
+    padding: 4px;
+    background: #141418;
+    border: 2.5px solid rgba(250, 204, 21, 0.45);
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.55);
+
+    .crm-hplate-img {
+      border-radius: 50%;
+      object-fit: cover;
+      filter: none;
+    }
+  }
+}
+
+.crm-hplate-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.55));
+}
+
+/* 6. OFFERS CARDS (Horizontal scroll on mobile / 4-col desktop) */
+.crm-offers {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.5rem;
   scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
-  padding: 0.25rem 0.25rem;
-  scroll-padding: 0 1rem;
-  flex: 1 1 auto;
-  min-width: 0;
-  max-width: 100%;
-  overscroll-behavior-x: contain;
 
   &::-webkit-scrollbar {
     display: none !important;
-    height: 0 !important;
-    width: 0 !important;
+  }
+
+  @media (min-width: 768px) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.15rem;
+    overflow: visible;
+  }
+
+  @media (min-width: 1100px) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
   }
 }
 
-/* Category Pill Buttons (Matching NestBurger reference) */
-.category-nav-pill {
+.crm-offer {
+  flex: 0 0 min(76vw, 300px);
+
+  @media (min-width: 768px) {
+    flex: unset;
+    width: 100%;
+  }
+  scroll-snap-align: start;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.35s ease, border-color 0.3s ease, box-shadow 0.35s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: rgba(250, 204, 21, 0.6);
+    box-shadow: 0 24px 48px -20px rgba(250, 204, 21, 0.3);
+
+    .crm-offer-img {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.crm-offer-art {
+  position: relative;
+  height: 210px;
+  background: radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.16), transparent 72%), #111114;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.crm-offer-img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.6));
+  transition: transform 0.5s ease;
+
+  &.crm-offer-img-pizza {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: none;
+  }
+}
+
+.crm-offer-badge {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  background-color: var(--brand-yellow);
+  color: #09090B;
+  font-family: var(--font-arabic);
+  font-weight: 900;
+  font-size: 0.72rem;
+  padding: 0.22rem 0.7rem;
+  border-radius: 9999px;
+  transform: rotate(3deg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.crm-offer-body {
+  padding: 1rem 1.1rem 1.1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.crm-offer-name {
+  font-family: var(--font-arabic);
+  font-weight: 900;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  margin: 0 0 0.3rem;
+}
+
+.crm-offer-desc {
+  font-family: var(--font-arabic-body);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin: 0 0 0.9rem;
+  line-height: 1.45;
+}
+
+.crm-offer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--border-dashed);
+}
+
+.crm-offer-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.crm-offer-num {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.crm-offer-cur {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.crm-swipe-hint {
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+/* Circular Quick Add Button (Shared for Offers) */
+.crm-add {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--brand-yellow);
+  color: #09090B;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.45rem 1.35rem;
-  border-radius: 9999px;
-  border: 1px solid var(--pill-border);
-  background-color: var(--pill-bg);
-  color: var(--pill-text);
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 1.15rem;
+  font-weight: 900;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-  flex-shrink: 0;
-  user-select: none;
+  box-shadow: 0 6px 18px rgba(250, 204, 21, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease;
 
   &:hover {
-    border-color: var(--brand-yellow);
-    background-color: rgba(250, 204, 21, 0.12);
-    color: var(--text-primary);
-    transform: translateY(-1px);
+    background-color: #fde047;
+    transform: scale(1.08);
   }
 
-  &.active {
-    background-color: var(--brand-yellow) !important;
-    border-color: var(--brand-yellow) !important;
-    color: #141414 !important;
-    font-weight: 800;
-    box-shadow: 0 4px 14px rgba(250, 204, 21, 0.45);
+  &.is-added-btn {
+    background-color: #22C55E;
+    color: #FFFFFF;
   }
 }
 
-:host-context([data-theme="dark"]) .category-nav-pill:not(.active),
-:host-context([data-bs-theme="dark"]) .category-nav-pill:not(.active),
-.dark-theme .category-nav-pill:not(.active) {
-  background-color: #1A1815;
-  border-color: #2E2A24;
-  color: #D4D0C5;
+/* 7. MENU CARDS GRID (2-col mobile, 3-col sm, 4-col lg) */
+.crm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 0.75rem;
 
-  &:hover {
-    background-color: rgba(250, 204, 21, 0.15);
-    border-color: var(--brand-yellow);
-    color: #F7F3EA;
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem 1.15rem;
+  }
+
+  @media (min-width: 992px) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem 1.4rem;
   }
 }
 
-.search-compact-wrapper {
-  width: 230px;
-  flex-shrink: 0;
-
-  .input-group-text {
-    background-color: var(--bg-card);
-    border-color: var(--border-color);
-    color: var(--text-primary);
-
-    i {
-      font-size: 0.85rem;
-    }
-  }
-
-  input {
-    border-color: var(--border-color);
-    color: var(--text-primary);
-
-    &::placeholder {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-  }
-}
-
-/* BOXED CANVAS WRAPPER & CONTAINER (مطابق لشكل NestBurger في لقطة الشاشة) */
-.menu-canvas-wrapper {
-  max-width: 1220px;
-  margin: 0 auto;
-  padding: 0 1rem;
-  overflow-x: clip;
-
-  @media (min-width: 768px) {
-    padding: 0 1.5rem;
-  }
-}
-
-.menu-canvas-container {
-  background-color: var(--bg-canvas-container);
-  border: 1px solid var(--border-canvas-container);
-  border-radius: 36px 36px 24px 24px;
-  box-shadow: var(--shadow-canvas-container);
-  padding: 2.25rem 1.25rem;
-  overflow-x: clip;
-  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-
-  @media (min-width: 768px) {
-    padding: 3rem 2.25rem;
-    border-radius: 40px 40px 28px 28px;
-  }
-
-  @media (min-width: 1200px) {
-    padding: 3.5rem 2.75rem;
-  }
-}
-
-/* Offers Section Header */
-.offers-header-block {
-  .special-offers-label {
-    font-family: 'Outfit', 'Cairo', sans-serif;
-    font-size: 0.82rem;
-    font-weight: 800;
-    letter-spacing: 0.16em;
-    color: #D97706;
-  }
-
-  .offers-main-title {
-    font-size: 2.75rem;
-    font-weight: 900;
-    color: var(--text-primary);
-    line-height: 1.1;
-  }
-}
-
-/* Hero Promo Banner (NestBurger بوكس النجدة) */
-.hero-promo-banner {
-  background: linear-gradient(135deg, #1C1917 0%, #0c0b0a 100%);
-  min-height: 270px;
-  border-color: rgba(250, 204, 21, 0.4) !important;
-
-  .banner-top-pill {
-    letter-spacing: 0.05em;
-    font-size: 0.85rem;
-  }
-
-  .hero-banner-title {
-    font-size: 2.1rem;
-    line-height: 1.25;
-    color: #FFFFFF !important;
-  }
-
-  .hero-promo-desc {
-    color: #F7F3EA !important;
-    font-size: 1rem;
-    line-height: 1.6;
-    opacity: 0.95;
-    max-width: 540px;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-  }
-
-  .hero-promo-img-col {
-    min-height: 250px;
-  }
-
-  .hero-promo-img {
-    height: 100%;
-    min-height: 270px;
-    object-position: center;
-  }
-
-  .hero-promo-gradient-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, #1C1917 0%, transparent 60%);
-    pointer-events: none;
-
-    @media (max-width: 767px) {
-      background: linear-gradient(0deg, #1C1917 0%, transparent 80%);
-    }
-  }
-}
-
-/* 3 Offer Cards Grid */
-.offer-card {
-  background-color: var(--bg-card);
-  border-color: var(--border-color) !important;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
-  }
-
-  .offer-card-header {
-    background: linear-gradient(180deg, rgba(250, 204, 21, 0.16) 0%, transparent 100%);
-    border-bottom: 1px dashed var(--border-color);
-  }
-
-  .offer-price-block {
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: 0.35rem;
-
-    .offer-word {
-      font-family: var(--font-arabic);
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--text-primary);
-    }
-
-    .offer-number {
-      font-size: 2.35rem;
-      font-weight: 900;
-      color: var(--brand-yellow);
-      line-height: 1;
-    }
-
-    .offer-currency {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-  }
-
-  .offer-card-img-wrapper {
-    height: 165px;
-    overflow: hidden;
-
-    .offer-card-img {
-      height: 100%;
-      width: 100%;
-      transition: transform 0.35s ease;
-    }
-  }
-
-  &:hover .offer-card-img {
-    transform: scale(1.05);
-  }
-}
-
-/* Category Header Banner */
-.category-header-banner {
-  .category-breadcrumb-label {
-    letter-spacing: 0.15em;
-    color: var(--text-muted);
-  }
-
-  .text-primary-theme {
-    color: var(--text-primary);
-  }
-
-  .category-legend-pill {
-    font-size: 0.82rem;
-    font-weight: 700;
-    padding: 0.35rem 0.85rem;
-    border-radius: 9999px;
-    background-color: var(--pill-bg);
-    border: 1px solid var(--border-color);
-    color: var(--text-secondary);
-  }
-}

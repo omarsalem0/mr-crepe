@@ -1,255 +1,489 @@
-<!-- Sticky Categories Navigation Bar (Matching NestBurger Reference) -->
-<nav class="sticky-category-bar" aria-label="أقسام قائمة الطعام">
-  <div class="menu-canvas-wrapper w-100">
-    <div class="d-flex align-items-center justify-content-between gap-3">
-      <!-- Scrollable Category Pills -->
-      <div class="category-pills-scroll-container">
-        @for (cat of categoryNavList; track cat.id) {
-          <button
-            type="button"
-            [id]="'pill-' + cat.id"
-            class="category-nav-pill"
-            [class.active]="activeCategory() === cat.id"
-            (click)="scrollToCategory(cat.id)"
-          >
-            {{ cat.name }}
-          </button>
-        }
+<!-- 1. STICKY FLOATING CATEGORY PILLS BAR (Appears smoothly once scrolled into #menu) -->
+<div
+  class="cr-sticky-cats"
+  [class.is-visible]="showStickyBar()"
+  role="navigation"
+  aria-label="فئات المنيو"
+>
+  <div class="cr-sticky-cats-inner">
+    <div class="cr-pills-scroller">
+      @for (cat of categoryNavList; track cat.id) {
+        <button
+          type="button"
+          [id]="'pill-' + cat.id"
+          class="cr-cat-pill"
+          [class.active]="activeCategory() === cat.id"
+          (click)="scrollToCategory(cat.id)"
+        >
+          {{ cat.name }}
+        </button>
+      }
+    </div>
+  </div>
+</div>
+
+<!-- 2. HERO + SUB-HERO SECTION (Crepiano Split Hero + Sunburst in Black, #FACC15 Yellow, White) -->
+<section id="top" class="cr-hero-wrapper">
+  <!-- Sunburst Radial Backdrop -->
+  <div class="cr-sunburst-wrap" aria-hidden="true">
+    <svg viewBox="0 0 400 400" class="cr-sunburst-svg">
+      <defs>
+        <radialGradient id="crSunGlow" cx="50%" cy="55%" r="55%">
+          <stop offset="0%" stop-color="#FACC15" stop-opacity="0.45" />
+          <stop offset="55%" stop-color="#FACC15" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#FACC15" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="200" cy="220" r="190" fill="url(#crSunGlow)" />
+      <g stroke="#FACC15" stroke-width="2.2" stroke-opacity="0.32" stroke-linecap="round">
+        <line x1="200" y1="220" x2="200" y2="10" />
+        <line x1="200" y1="220" x2="265" y2="18" />
+        <line x1="200" y1="220" x2="325" y2="48" />
+        <line x1="200" y1="220" x2="372" y2="98" />
+        <line x1="200" y1="220" x2="395" y2="162" />
+        <line x1="200" y1="220" x2="395" y2="230" />
+        <line x1="200" y1="220" x2="135" y2="18" />
+        <line x1="200" y1="220" x2="75" y2="48" />
+        <line x1="200" y1="220" x2="28" y2="98" />
+        <line x1="200" y1="220" x2="5" y2="162" />
+        <line x1="200" y1="220" x2="5" y2="230" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Main Hero Split -->
+  <div class="cr-hero-container">
+    <div class="cr-hero-grid">
+      <!-- Right Column (RTL Start): Giant Display H1 -->
+      <div class="cr-hero-copy">
+        <div class="cr-hero-squiggle-top" aria-hidden="true">
+          <svg width="78" height="24" viewBox="0 0 80 24" fill="none">
+            <path d="M4 18C14 4 24 20 34 8C44 -2 54 18 64 6C70 0 74 6 77 10" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <h1 class="cr-hero-h1 font-display-ar">
+          <span class="cr-h1-white">مستر كريب</span>
+          <span class="cr-h1-yellow">الأول في</span>
+          <span class="cr-h1-yellow">جنزور</span>
+        </h1>
       </div>
 
-      <!-- Quick Search Bar (extra large screens) -->
-      <div class="search-compact-wrapper d-none d-xl-block">
-        <div class="input-group input-group-sm">
-          <span class="input-group-text bg-theme-input border-end-0">
-            <i class="bi bi-search text-muted"></i>
-          </span>
-          <input
-            type="text"
-            class="form-control form-control-sm bg-theme-input border-start-0"
-            placeholder="بحث في الأصناف..."
-            [ngModel]="searchQuery()"
-            (ngModelChange)="searchQuery.set($event)"
-          />
-          @if (searchQuery()) {
-            <button class="btn btn-sm btn-outline-secondary" type="button" (click)="searchQuery.set('')">
-              <i class="bi bi-x"></i>
+      <!-- Left Column: Animated Floating Crepe Cone Visual + Rising Steam + Shadow -->
+      <div class="cr-hero-visual">
+        <div class="cr-cone-stage">
+          <!-- Rising Steam Wisps -->
+          <div class="cr-wisps" aria-hidden="true">
+            <svg class="cr-wisp cr-wisp-1" width="18" height="44" viewBox="0 0 20 48" fill="none">
+              <path d="M10 44C4 34 16 24 8 14C4 9 9 4 11 2" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            </svg>
+            <svg class="cr-wisp cr-wisp-2" width="18" height="50" viewBox="0 0 20 48" fill="none">
+              <path d="M11 45C17 34 5 24 12 13C15 8 10 3 8 2" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <!-- Floating Crepe Cone & Spreader Artwork (Black + #FACC15 Yellow + White) -->
+          <div class="cr-cone-float">
+            <svg viewBox="0 0 280 280" class="cr-cone-svg" aria-hidden="true">
+              <!-- Outer Golden Crepe Spreader Arc -->
+              <path
+                d="M72 115 C74 52, 162 42, 204 86"
+                fill="none"
+                stroke="#FACC15"
+                stroke-width="11"
+                stroke-linecap="round"
+              />
+              <!-- Inner White Crisp Highlight Arc -->
+              <path
+                d="M84 122 C92 68, 158 60, 194 94"
+                fill="none"
+                stroke="#FFFFFF"
+                stroke-width="6"
+                stroke-linecap="round"
+                opacity="0.92"
+              />
+              <!-- T-Spreader Handle -->
+              <line x1="194" y1="78" x2="218" y2="62" stroke="#FACC15" stroke-width="9" stroke-linecap="round" />
+              <line x1="210" y1="52" x2="226" y2="74" stroke="#FACC15" stroke-width="8" stroke-linecap="round" />
+              <circle cx="222" cy="96" r="5" fill="#FACC15" />
+              <line x1="205" y1="72" x2="222" y2="96" stroke="#FACC15" stroke-width="7" stroke-linecap="round" />
+
+              <!-- Crepe Cone Dark Pocket Inside -->
+              <path d="M72 126 Q140 164 202 108 Q144 92 72 126 Z" fill="#18181B" stroke="#FACC15" stroke-width="3" />
+              <!-- Sauce Ribbon -->
+              <path d="M74 127 Q140 176 199 112 Q178 142 138 158 Q96 154 74 127 Z" fill="#FFFFFF" opacity="0.95" />
+              <!-- Golden Crispy Cone Triangle -->
+              <path d="M76 130 Q138 176 196 116 L138 242 Z" fill="#FACC15" stroke="#09090B" stroke-width="3" stroke-linejoin="round" />
+              <!-- Crepe Fold & Sauce Drizzle -->
+              <path
+                d="M112 162 C122 174, 118 192, 134 198 C148 204, 132 220, 140 232"
+                fill="none"
+                stroke="#09090B"
+                stroke-width="6"
+                stroke-linecap="round"
+              />
+              <circle cx="118" cy="202" r="3" fill="#09090B" opacity="0.3" />
+              <circle cx="148" cy="186" r="3" fill="#09090B" opacity="0.3" />
+            </svg>
+          </div>
+
+          <!-- Ground Elliptical Shadow -->
+          <div class="cr-cone-shadow" aria-hidden="true"></div>
+
+          <!-- Bottom Yellow Squiggle -->
+          <div class="cr-hero-squiggle-bot" aria-hidden="true">
+            <svg width="78" height="22" viewBox="0 0 80 24" fill="none">
+              <path d="M4 12C14 22 24 2 34 14C44 24 54 4 64 16C70 22 74 14 77 10" stroke="#FACC15" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub-Hero Divider & Action Bar (WITHOUT Google Review button per user request) -->
+  <div class="cr-subhero-border">
+    <div class="cr-subhero-container">
+      <div class="cr-subhero-grid">
+        <!-- Right Side: Eyebrow + Value Prop -->
+        <div class="cr-subhero-right">
+          <div class="cr-eyebrow font-latin" dir="ltr">
+            <span class="cr-eyebrow-dash"></span>
+            <span>CREPES · PIZZAS · GANZOUR</span>
+          </div>
+          <h2 class="cr-subhero-h2">
+            <span class="text-brand-yellow">مستر كريب</span> مش بس <span class="text-brand-yellow">كريب</span> — ده طعم تعرفه من أول لقمة
+          </h2>
+          <p class="cr-subhero-p">
+            اطلب وانت <span class="text-brand-yellow fw-bold">مطمّن</span> — بيتزا وكريب مقرمش سخن لحد بابك في جنزور.
+          </p>
+        </div>
+
+        <!-- Left Side: Buttons & Store Info (NO Google Reviews!) -->
+        <div class="cr-subhero-left">
+          <div class="cr-subhero-actions">
+            <button type="button" class="cr-btn-primary" (click)="scrollToMenu()">
+              <span>ابدأ الطلب</span>
+              <span aria-hidden="true">←</span>
             </button>
+            <a href="https://wa.me/201030592974" target="_blank" class="cr-btn-whatsapp">
+              <i class="bi bi-whatsapp"></i>
+              <span>أو تواصل واتساب</span>
+            </a>
+          </div>
+
+          <div class="cr-subhero-meta">
+            <div class="cr-meta-row">
+              <span class="cr-live-indicator">
+                <span class="cr-live-dot"></span>
+                <strong>مفتوح دلوقتي</strong>
+              </span>
+              <span class="opacity-40">|</span>
+              <span class="text-muted">{{ branch.hours }}</span>
+            </div>
+
+            <div class="cr-meta-chips">
+              <a [href]="'tel:' + branch.phone" class="cr-phone-pill font-display-num" dir="ltr">
+                <i class="bi bi-telephone-fill"></i>
+                <span>{{ branch.phone }}</span>
+              </a>
+              <a href="#visit" class="cr-address-pill">
+                <i class="bi bi-geo-alt-fill text-brand-yellow"></i>
+                <span>{{ branch.address }}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. INFINITE MARQUEE STRIP (Yellow Brand Band with Black Bold Text) -->
+<div class="cr-marquee-strip" dir="ltr" aria-hidden="true">
+  <div class="cr-marquee-track">
+    @for (pass of [1, 2]; track pass) {
+      <div class="cr-marquee-group" dir="rtl">
+        @for (word of marqueeWords; track word) {
+          <span class="cr-marquee-item">{{ word }}</span>
+          <span class="cr-marquee-cone">▲</span>
+        }
+        @for (word of marqueeWords; track word) {
+          <span class="cr-marquee-item">{{ word }}</span>
+          <span class="cr-marquee-cone">▲</span>
+        }
+      </div>
+    }
+  </div>
+</div>
+
+<!-- 4. MENU INTRO & CATEGORY QUICK-JUMP TILES (#menu) -->
+<section id="menu" class="cr-menu-section">
+  <div class="cr-container">
+    <!-- Menu Intro Header -->
+    <div class="cr-menu-intro">
+      <div class="cr-eyebrow justify-content-start font-latin" dir="ltr">
+        <span class="cr-eyebrow-dash"></span>
+        <span>THE MENU · المنيو</span>
+      </div>
+      <h2 class="cr-menu-h2 font-display-ar">
+        عايز تاكل <span class="text-brand-yellow">إيه</span> النهارده؟
+      </h2>
+      <p class="cr-menu-sub">
+        اختار القسم وانزل عليه على طول — <strong>{{ totalMenuItemsCount }}</strong> صنف كريب وبيتزا في ٧ أقسام، والأسعار بالجنيه.
+      </p>
+    </div>
+
+    <!-- Category Quick-Jump Tiles Grid (Matching Crepiano tiles with popping plates) -->
+    <div class="crm-tiles">
+      @for (tile of categoryTiles(); track tile.id) {
+        <button
+          type="button"
+          class="crm-tile"
+          [class.is-active]="activeCategory() === tile.id"
+          (click)="scrollToCategory(tile.id)"
+        >
+          <span class="crm-tile-glow" aria-hidden="true"></span>
+          @if (tile.isLive) {
+            <span class="crm-live" aria-label="متاح الآن"></span>
+          }
+
+          <span class="crm-tile-plate" [class.crm-tile-plate-pizza]="tile.isPizza">
+            <img [src]="tile.image" [alt]="tile.name" loading="lazy" />
+          </span>
+
+          <span class="crm-tile-name">{{ tile.name }}</span>
+          <span class="crm-tile-count">{{ tile.count }} أصناف</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- 5. SECTION 01 / 07: OFFERS (العروض) -->
+  <section id="category-offers" class="crm-sec">
+    <!-- Section Header with Ghost Outlined English Text -->
+    <header class="crm-head">
+      <div class="crm-ghost font-latin" dir="ltr" aria-hidden="true">OFFERS</div>
+
+      <div class="cr-container crm-head-inner">
+        <div class="crm-head-right">
+          <div class="crm-head-eyebrow font-latin" dir="ltr">
+            <span class="crm-head-line"></span>
+            <span class="font-mono-code">01 / 07</span>
+            <span class="opacity-40">·</span>
+            <span>OFFERS</span>
+          </div>
+          <h3 class="crm-head-title font-display-ar">العروض</h3>
+          <div class="crm-head-meta">
+            <span class="crm-chip">{{ promoOffers.length }} عروض</span>
+            <span class="crm-chip">يبدأ من <strong class="font-display-num" dir="ltr">145</strong> جنيه</span>
+          </div>
+        </div>
+
+        <!-- Left Floating Starburst Badge (Matching Crepiano Offers header) -->
+        <div class="crm-burst-wrap" aria-hidden="true">
+          <svg viewBox="0 0 200 200" class="crm-burst-svg">
+            <path
+              d="M100.0,2.0L115.2,23.5L137.5,9.5L143.3,35.1L169.3,30.7L164.9,56.7L190.5,62.5L176.5,84.8L198.0,100.0L176.5,115.2L190.5,137.5L164.9,143.3L169.3,169.3L143.3,164.9L137.5,190.5L115.2,176.5L100.0,198.0L84.8,176.5L62.5,190.5L56.7,164.9L30.7,169.3L35.1,143.3L9.5,137.5L23.5,115.2L2.0,100.0L23.5,84.8L9.5,62.5L35.1,56.7L30.7,30.7L56.7,35.1L62.5,9.5L84.8,23.5Z"
+            />
+          </svg>
+          <span class="crm-burst-text font-display-ar">
+            <small>النهارده</small>
+            {{ promoOffers.length }} عروض
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Offers Horizontal Swipe Carousel on Mobile / Grid on Desktop -->
+    <div class="cr-container">
+      <div class="crm-offers">
+        @for (offer of promoOffers; track offer.id) {
+          <article class="crm-offer" (click)="openOfferCustomizer(offer)">
+            <div class="crm-offer-art">
+              <img
+                [src]="offer.imageUrl"
+                [alt]="offer.name"
+                class="crm-offer-img"
+                [class.crm-offer-img-pizza]="offer.category === 'pizza'"
+                loading="lazy"
+              />
+              <span class="crm-offer-badge">{{ offer.badge || 'عرض' }}</span>
+            </div>
+
+            <div class="crm-offer-body">
+              <div>
+                <h4 class="crm-offer-name">{{ offer.name }}</h4>
+                <p class="crm-offer-desc">{{ offer.description }}</p>
+              </div>
+
+              <div class="crm-offer-footer">
+                <div class="crm-offer-price" dir="ltr">
+                  <span class="crm-offer-num font-display-num">{{ offer.price }}</span>
+                  <span class="crm-offer-cur font-mono-code">EGP</span>
+                </div>
+
+                <button
+                  type="button"
+                  class="crm-add"
+                  [class.is-added-btn]="addedOfferId() === offer.id"
+                  (click)="quickAddOffer($event, offer)"
+                  [attr.aria-label]="'أضف ' + offer.name + ' للسلة'"
+                >
+                  @if (addedOfferId() === offer.id) {
+                    <i class="bi bi-check-lg"></i>
+                  } @else {
+                    <i class="bi bi-plus-lg"></i>
+                  }
+                </button>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+      <div class="crm-swipe-hint d-lg-none">اسحب عشان تشوف باقي العروض ←</div>
+    </div>
+  </section>
+
+  <!-- 6. SECTIONS 02 / 07 .. 07 / 07 (PIZZAS & CREPES) -->
+  @for (sec of categorySections(); track sec.id) {
+    <section [id]="'category-' + sec.id" class="crm-sec">
+      <!-- Crepiano Section Header with Ghost Text & Floating Hero Plate -->
+      <header class="crm-head">
+        <div class="crm-ghost font-latin" dir="ltr" aria-hidden="true">{{ sec.enName }}</div>
+
+        <div class="cr-container crm-head-inner">
+          <div class="crm-head-right">
+            <div class="crm-head-eyebrow font-latin" dir="ltr">
+              <span class="crm-head-line"></span>
+              <span class="font-mono-code">{{ sec.indexLabel }}</span>
+              <span class="opacity-40">·</span>
+              <span>{{ sec.enName }}</span>
+            </div>
+            <h3 class="crm-head-title font-display-ar">{{ sec.name }}</h3>
+            <div class="crm-head-meta">
+              <span class="crm-chip">{{ sec.items.length }} صنف</span>
+              <span class="crm-chip">يبدأ من <strong class="font-display-num" dir="ltr">{{ sec.minPrice }}</strong> جنيه</span>
+            </div>
+          </div>
+
+          <!-- Left Floating Hero Plate -->
+          <div class="crm-hplate-wrap" aria-hidden="true">
+            <span class="crm-hplate-glow"></span>
+            <div class="crm-hplate-frame" [class.crm-hplate-pizza]="sec.isPizzaTile">
+              <img [src]="sec.tileImage" [alt]="sec.name" class="crm-hplate-img" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Responsive Product Grid (2-col mobile, 3-col tablet, 4-col desktop) -->
+      <div class="cr-container">
+        <div class="crm-grid">
+          @for (item of sec.items; track item.id; let idx = $index) {
+            <app-product-card [item]="item" [animIndex]="idx"></app-product-card>
           }
         </div>
       </div>
-    </div>
-  </div>
-</nav>
+    </section>
+  }
+</section>
 
-<!-- Main Menu Content Container -->
-<main class="menu-page-main py-4">
-  <div class="menu-canvas-wrapper">
-    
-    <!-- Mobile Search Bar (Shown when active or filtered) -->
-    @if (searchQuery()) {
-      <div class="d-lg-none mb-3">
-        <div class="card p-2.5 rounded-4 border shadow-xs bg-theme-card">
-          <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-search text-warning"></i>
-            <input
-              type="text"
-              class="form-control form-control-sm border-0 bg-transparent shadow-none"
-              placeholder="ابحث عن وجبتك (بيتزا، مهند، كرانشي، سجق...)"
-              [ngModel]="searchQuery()"
-              (ngModelChange)="searchQuery.set($event)"
-            />
-            <button class="btn btn-sm text-danger p-0 border-0" (click)="searchQuery.set('')">
-              <i class="bi bi-x-circle-fill"></i>
-            </button>
+<!-- 7. VISIT US SECTION (#visit — Matching Crepiano dark showcase with yellow accent bar & sunburst) -->
+<section id="visit" class="cr-visit-section">
+  <div class="cr-visit-accent-bar" aria-hidden="true"></div>
+  <div class="cr-visit-sunburst" aria-hidden="true">
+    <svg viewBox="0 0 300 300" fill="none">
+      <g stroke="#FACC15" stroke-width="2" stroke-opacity="0.16" stroke-linecap="round">
+        <line x1="150" y1="150" x2="150" y2="10" />
+        <line x1="150" y1="150" x2="220" y2="25" />
+        <line x1="150" y1="150" x2="270" y2="75" />
+        <line x1="150" y1="150" x2="290" y2="150" />
+        <line x1="150" y1="150" x2="270" y2="225" />
+        <line x1="150" y1="150" x2="220" y2="275" />
+        <line x1="150" y1="150" x2="150" y2="290" />
+        <line x1="150" y1="150" x2="80" y2="275" />
+        <line x1="150" y1="150" x2="30" y2="225" />
+        <line x1="150" y1="150" x2="10" y2="150" />
+        <line x1="150" y1="150" x2="30" y2="75" />
+        <line x1="150" y1="150" x2="80" y2="25" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="cr-container position-relative z-2">
+    <div class="cr-visit-grid">
+      <!-- Right Content -->
+      <div class="cr-visit-main">
+        <div class="cr-eyebrow font-latin mb-3" dir="ltr">
+          <span class="cr-eyebrow-dash"></span>
+          <span>VISIT · زورونا</span>
+        </div>
+
+        <h2 class="cr-visit-h2 font-display-ar">
+          تعالوا عندنا،
+          <span class="d-block text-brand-yellow">أو هنوصّلهالكم.</span>
+        </h2>
+
+        <p class="cr-visit-p">
+          إحنا في <strong>جنزور، شارع حسيب</strong> (الفرع الوحيد). عدّوا علينا تاخدوا بيتزا وكريب طازة، أو كلّمونا على واتساب وهنوصّلكم سخن لحد البيت. الدفع نقداً عند الاستلام.
+        </p>
+
+        <div class="cr-visit-btns">
+          <a href="https://wa.me/201030592974" target="_blank" class="cr-btn-whatsapp-solid">
+            <i class="bi bi-whatsapp"></i>
+            <span>اطلب على واتساب</span>
+          </a>
+          <a href="https://facebook.com/1mr.crepe" target="_blank" class="cr-btn-outline-white">
+            <i class="bi bi-facebook"></i>
+            <span>صفحة فيسبوك</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Left Details Cards -->
+      <div class="cr-visit-cards">
+        <!-- Call Us -->
+        <div class="cr-visit-call-block">
+          <div class="cr-visit-label">اتصلوا بينا</div>
+          <a [href]="'tel:' + branch.phone" class="cr-visit-phone-btn font-display-num" dir="ltr">
+            <i class="bi bi-telephone-fill"></i>
+            <span>{{ branch.phone }}</span>
+          </a>
+          <div class="cr-visit-sec-phones font-mono-code" dir="ltr">
+            {{ branch.secondaryPhones.join(' · ') }}
+          </div>
+        </div>
+
+        <!-- Address Card -->
+        <div class="cr-visit-box">
+          <div class="cr-visit-box-eyebrow font-latin" dir="ltr">ADDRESS · العنوان</div>
+          <div class="cr-visit-box-title">
+            <i class="bi bi-geo-alt-fill text-brand-yellow"></i>
+            <span>{{ branch.address }} — الفرع الوحيد</span>
+          </div>
+          <div class="cr-visit-box-sub">توصيل سريع داخل جنزور والقرى المجاورة خلال ٢٠-٣٠ دقيقة</div>
+        </div>
+
+        <!-- Working Hours Card -->
+        <div class="cr-visit-box">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <div class="cr-visit-box-eyebrow font-latin mb-0" dir="ltr">HOURS · مواعيد العمل</div>
+            <span class="cr-live-pill">
+              <span class="cr-live-dot"></span>
+              مفتوح دلوقتي
+            </span>
+          </div>
+          <div class="cr-hours-row">
+            <span>طوال أيام الأسبوع</span>
+            <strong class="font-display-num text-brand-yellow" dir="ltr">11:00 AM – 3:00 AM</strong>
+          </div>
+          <div class="cr-visit-box-sub mt-2">
+            <i class="bi bi-cash-stack text-brand-yellow ms-1"></i>
+            الدفع نقداً عند استلام الطلب فقط
           </div>
         </div>
       </div>
-    }
-
-    <!-- Active Search Filter Alert -->
-    @if (searchQuery()) {
-      <div class="alert alert-warning d-flex justify-content-between align-items-center rounded-4 mb-4">
-        <div>
-          <i class="bi bi-funnel-fill ms-2"></i>
-          نتائج البحث عن: "<strong>{{ searchQuery() }}</strong>" ({{ totalFoundCount() }} صنف)
-        </div>
-        <button type="button" class="btn btn-sm btn-dark" (click)="searchQuery.set('')">
-          إلغاء التصفية
-        </button>
-      </div>
-    }
-
-    <!-- THE BOXED CANVAS CONTAINER (مطابق تماماً لشكل NestBurger في الصورة المرفقة) -->
-    <div class="menu-canvas-container shadow-sm">
-      
-      <!-- 1. OFFERS SECTION (قسم العروض مطابق للصورة المرفقة) -->
-      @if (!searchQuery()) {
-        <section id="category-offers" class="menu-category-section mb-5">
-          
-          <!-- Section Title (✦ SPECIAL OFFERS ✦ & عروض) -->
-          <div class="text-center mb-4 offers-header-block">
-            <div class="special-offers-label mb-1">
-              ✦ SPECIAL OFFERS ✦
-            </div>
-            <h1 class="offers-main-title fw-black font-heading mb-0">
-              عروض
-            </h1>
-          </div>
-
-          <!-- Hero Promo Banner (بوكس النجدة رجع من تاني 240 EGP) -->
-          <div class="hero-promo-banner mb-4 overflow-hidden rounded-4 position-relative border shadow-md">
-            <div class="row g-0 align-items-center">
-              <!-- Content Column -->
-              <div class="col-12 col-md-7 p-4 p-lg-5 order-2 order-md-1 z-2">
-                <span class="badge bg-warning text-dark fw-black px-3 py-1.5 rounded-pill mb-3 banner-top-pill">
-                  {{ heroOffer.badge }}
-                </span>
-                <h2 class="display-6 fw-black font-heading text-white mb-2 hero-banner-title">
-                  {{ heroOffer.name }}
-                </h2>
-                <p class="hero-promo-desc mb-4">
-                  {{ heroOffer.description }}
-                </p>
-                <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
-                  <div class="d-flex align-items-baseline gap-1">
-                    <span class="fs-1 fw-black text-warning font-monospace">{{ heroOffer.price }}</span>
-                    <span class="fs-6 fw-bold text-white">EGP</span>
-                  </div>
-                  <button
-                    type="button"
-                    class="btn btn-brand-yellow px-4 py-2.5 fw-black rounded-pill d-flex align-items-center gap-2 shadow"
-                    (click)="addOfferToCart(heroOffer)"
-                  >
-                    <i class="bi bi-plus-lg fs-5"></i>
-                    <span>أضف للسلة</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Image Column with Gradient -->
-              <div class="col-12 col-md-5 order-1 order-md-2 position-relative hero-promo-img-col">
-                <img
-                  [src]="heroOffer.imageUrl"
-                  [alt]="heroOffer.name"
-                  class="hero-promo-img img-fluid w-100 object-fit-cover"
-                  loading="eager"
-                />
-                <div class="hero-promo-gradient-overlay"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3 Offer Cards Grid (عرض 145 جنيه / عرض 275 جنيه / عرض 275 جنيه) -->
-          <div class="row g-4 mb-4">
-            @for (offer of promoOffers; track offer.id) {
-              <div class="col-12 col-md-4">
-                <div class="offer-card h-100 rounded-4 overflow-hidden border shadow-sm d-flex flex-column">
-                  <!-- Header Price Stripe -->
-                  <div class="offer-card-header p-3 text-center position-relative">
-                    <div class="offer-price-block py-1">
-                      <span class="offer-word">عرض</span>
-                      <span class="offer-number font-monospace">{{ offer.price }}</span>
-                      <span class="offer-currency">جنيه</span>
-                    </div>
-                  </div>
-
-                  <!-- Card Image -->
-                  <div class="offer-card-img-wrapper position-relative text-center px-3 pt-2">
-                    <img
-                      [src]="offer.imageUrl"
-                      [alt]="offer.name"
-                      class="offer-card-img img-fluid rounded-3 object-fit-cover"
-                      loading="lazy"
-                    />
-                  </div>
-
-                  <!-- Card Body -->
-                  <div class="offer-card-body p-3 text-center flex-grow-1 d-flex flex-column justify-content-between">
-                    <div>
-                      <h4 class="fw-bold font-heading mb-1 text-primary-theme fs-5">
-                        {{ offer.name }}
-                      </h4>
-                      <p class="text-muted small mb-3">
-                        {{ offer.description }}
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      class="btn btn-brand-yellow w-100 py-2.5 fw-black rounded-pill d-flex align-items-center justify-content-center gap-2 shadow-xs"
-                      (click)="addOfferToCart(offer)"
-                    >
-                      <i class="bi bi-plus-lg fs-5"></i>
-                      <span>أضف للسلة</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            }
-          </div>
-        </section>
-      }
-
-      <!-- 2. REGULAR CATEGORY SECTIONS (أقسام المنيو: البيتزا، كريب الدجاج، كريب اللحوم، إلخ) -->
-      @for (section of categorySections(); track section.id) {
-        <section [id]="'category-' + section.id" class="menu-category-section mb-5 pt-3">
-          
-          <!-- Category Section Header -->
-          <div class="category-header-banner mb-4 pb-3 border-bottom border-theme">
-            <div class="category-breadcrumb-label text-xs font-monospace text-uppercase mb-1">
-              المنيو • THE MENU
-            </div>
-            
-            <div class="d-flex justify-content-between align-items-end flex-wrap gap-2">
-              <div>
-                <div class="d-flex align-items-center gap-2">
-                  <span class="fs-3">{{ section.icon }}</span>
-                  <h2 class="display-6 fw-black font-heading text-primary-theme mb-0">
-                    {{ section.name }}
-                  </h2>
-                </div>
-                <div class="category-subtitle-en text-xs font-monospace text-muted mt-1">
-                  {{ section.enName }} • {{ section.items.length }} ITEMS
-                </div>
-              </div>
-
-              @if (section.legend) {
-                <div class="category-legend-pill">
-                  <i class="bi bi-info-circle text-warning ms-1"></i>
-                  {{ section.legend }}
-                </div>
-              }
-            </div>
-          </div>
-
-          <!-- Food Cards Grid (Vertical cards with image on top matching user reference) -->
-          <div class="row g-3 g-md-4">
-            @for (item of section.items; track item.id) {
-              <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-                <app-product-card [item]="item"></app-product-card>
-              </div>
-            }
-          </div>
-
-        </section>
-      }
-
-      <!-- Empty Search Results -->
-      @if (totalFoundCount() === 0) {
-        <div class="text-center py-5 rounded-5 border p-5 my-5 bg-theme-card">
-          <div class="icon-circle bg-light text-muted mx-auto mb-3" style="width: 72px; height: 72px; font-size: 2rem;">
-            <i class="bi bi-search"></i>
-          </div>
-          <h3 class="fw-bold font-heading mb-2">لم نعثر على أي صنف مطابق</h3>
-          <p class="text-muted small mb-4">
-            لم نتمكن من إيجاد وجبات تطابق "<strong>{{ searchQuery() }}</strong>".
-          </p>
-          <button type="button" class="btn btn-brand-yellow fw-bold px-4 py-2 rounded-pill" (click)="showAllSections()">
-            عرض جميع الأصناف
-          </button>
-        </div>
-      }
-
     </div>
   </div>
-</main>
+</section>

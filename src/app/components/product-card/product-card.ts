@@ -11,23 +11,31 @@ import { CartService } from '../../services/cart.service';
 })
 export class ProductCardComponent {
   @Input({ required: true }) item!: MenuItem;
-  protected readonly cartService = inject(CartService);
+  @Input() animIndex = 0;
 
-  readonly isJustAdded = signal(false);
+  private readonly cartService = inject(CartService);
 
-  onQuickAdd(event: Event): void {
-    event.stopPropagation();
-    if (this.item.sizes && this.item.sizes.length > 0) {
-      // Open customizer so user can pick size
-      this.cartService.openCustomizer(this.item);
-    } else {
-      this.cartService.addToCart(this.item);
-      this.isJustAdded.set(true);
-      setTimeout(() => this.isJustAdded.set(false), 1500);
-    }
-  }
+  readonly isJustAdded = signal<boolean>(false);
 
   openCustomize(): void {
     this.cartService.openCustomizer(this.item);
+  }
+
+  onQuickAdd(event: Event): void {
+    event.stopPropagation();
+
+    // If item has multiple sizes (like Pizza: صغير / وسط / كبير), open Quick Add sheet
+    if (this.item.sizes && this.item.sizes.length > 0) {
+      this.openCustomize();
+      return;
+    }
+
+    const defaultCrust = this.item.crustOptions?.[0];
+    this.cartService.addToCart(this.item, undefined, defaultCrust, [], 1);
+
+    this.isJustAdded.set(true);
+    setTimeout(() => {
+      this.isJustAdded.set(false);
+    }, 950);
   }
 }

@@ -1,117 +1,29 @@
-<footer id="contact" class="footer-section bg-brand-black text-white pt-5 pb-3">
-  
-  <!-- Fast Ordering Bar -->
-  <div class="container mb-5">
-    <div class="p-4 rounded-4 bg-brand-black-light border border-2 border-dark d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 shadow-lg">
-      <div class="d-flex align-items-center gap-3">
-        <div class="footer-call-circle bg-brand-yellow text-dark rounded-circle d-flex align-items-center justify-content-center">
-          <i class="bi bi-telephone-fill fs-4"></i>
+<footer class="cr-footer">
+  <div class="cr-container">
+    <div class="cr-footer-row">
+      <!-- Brand + Circular Logo -->
+      <div class="cr-footer-brand">
+        <div class="cr-footer-logo">
+          <img src="assets/mr-crepe-logo.jpg" alt="MR. CREPE" />
         </div>
         <div>
-          <div class="text-white-50 small fw-bold">أرقام التوصيل والدليفري السريع</div>
-          <a href="tel:01030592974" class="fs-3 fw-black text-brand-yellow text-decoration-none">
-            01030592974
-          </a>
+          <div class="cr-footer-title">مستر كريب · MR. CREPE · جنزور</div>
+          <div class="cr-footer-sub">بيتزا & كريب أصلي — شارع حسيب · الدفع عند الاستلام</div>
         </div>
       </div>
 
-      <div class="d-flex align-items-center gap-3">
-        <a href="tel:01030592974" class="btn btn-brand-yellow fw-bold px-4 py-2">
-          <i class="bi bi-telephone-outbound me-1"></i> اطلب الآن
+      <!-- Links -->
+      <div class="cr-footer-links">
+        <a href="https://facebook.com/1mr.crepe" target="_blank" class="cr-footer-pill">
+          <i class="bi bi-facebook"></i>
+          <span>Facebook</span>
         </a>
-        <a href="https://facebook.com/1mr.crepe" target="_blank" class="btn btn-outline-light fw-bold px-4 py-2">
-          <i class="bi bi-facebook text-primary me-1"></i> فيسبوك
+        <a href="tel:01030592974" class="cr-footer-pill" dir="ltr">
+          <i class="bi bi-telephone-fill text-brand-yellow"></i>
+          <span>01030592974</span>
         </a>
+        <span class="cr-footer-copy font-mono-code" dir="ltr">© 2026 MR. CREPE</span>
       </div>
     </div>
   </div>
-
-  <!-- Main Footer Content -->
-  <div class="container pb-4 border-bottom border-dark">
-    <div class="row g-4">
-      
-      <!-- Brand & Story -->
-      <div class="col-12 col-lg-4">
-        <div class="d-flex align-items-center gap-2 mb-3">
-          <div class="brand-logo-mark-sm bg-brand-yellow text-black rounded-3 d-flex align-items-center justify-content-center">
-            <i class="bi bi-fire fs-4"></i>
-          </div>
-          <div>
-            <span class="fs-4 fw-black text-white">MR. CREPE</span>
-            <span class="fs-5 fw-bold text-brand-yellow ms-2">مستر كريب</span>
-          </div>
-        </div>
-        <p class="text-white-50 small mb-4 pe-lg-3 lh-lg">
-          وجهتك الأولى لأشهى بيتزا وكريب مقرمش حادق وجديد مستر كريب والنوادر. الفرع الوحيد: جنزور - شارع حسيب. خامات طبيعية 100%، جبنة موزاريلا حقيقية، وتوصيل سريع والدفع عند الاستلام.
-        </p>
-        <div class="d-flex align-items-center gap-2">
-          <a href="https://facebook.com/1mr.crepe" target="_blank" class="social-circle text-white" aria-label="Facebook">
-            <i class="bi bi-facebook"></i>
-          </a>
-          <a href="tel:01030592974" class="social-circle text-white" aria-label="Phone">
-            <i class="bi bi-telephone-fill"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Quick Links -->
-      <div class="col-6 col-md-3 col-lg-2">
-        <h5 class="fw-bold text-brand-yellow mb-3">أقسام المنيو</h5>
-        <ul class="list-unstyled d-flex flex-column gap-2 small">
-          <li><a routerLink="/menu" [queryParams]="{ category: 'pizza' }" class="footer-link">بيتزا مستر كريب</a></li>
-          <li><a routerLink="/menu" [queryParams]="{ category: 'chicken-crepe' }" class="footer-link">كريب الدجاج</a></li>
-          <li><a routerLink="/menu" [queryParams]="{ category: 'meat-crepe' }" class="footer-link">كريب اللحوم</a></li>
-          <li><a routerLink="/menu" [queryParams]="{ category: 'new-mix' }" class="footer-link text-brand-yellow fw-bold">جديد مستر كريب</a></li>
-          <li><a routerLink="/menu" [queryParams]="{ category: 'mix-crepe' }" class="footer-link">ميكس كريب</a></li>
-          <li><a routerLink="/menu" [queryParams]="{ category: 'waffle' }" class="footer-link">وافل مستر كريب</a></li>
-          <li><a routerLink="/menu" class="footer-link">المنيو بالكامل</a></li>
-        </ul>
-      </div>
-
-      <!-- Delivery Areas -->
-      <div class="col-6 col-md-4 col-lg-3">
-        <h5 class="fw-bold text-brand-yellow mb-3">مناطق التوصيل السريع</h5>
-        <ul class="list-unstyled d-flex flex-column gap-2 small text-white-50">
-          <li><i class="bi bi-check2 text-brand-yellow ms-1"></i> جنزور - شارع حسيب (الفرع)</li>
-          <li><i class="bi bi-check2 text-brand-yellow ms-1"></i> محطة جنزور ومحيط الميدان</li>
-          <li><i class="bi bi-check2 text-brand-yellow ms-1"></i> طريق شبين الكوم</li>
-          <li><i class="bi bi-check2 text-brand-yellow ms-1"></i> قرى ومناطق جنزور المجاورة</li>
-        </ul>
-      </div>
-
-      <!-- COD Payment Reminder & Hours -->
-      <div class="col-12 col-md-5 col-lg-3">
-        <h5 class="fw-bold text-brand-yellow mb-3">طريقة الدفع ومواعيد العمل</h5>
-        
-        <div class="p-3 rounded-3 bg-brand-black-light border border-warning border-opacity-50 mb-3">
-          <div class="d-flex align-items-center gap-2 text-brand-yellow fw-bold mb-1">
-            <i class="bi bi-cash-stack fs-5"></i>
-            <span>الدفع عند الاستلام فقط</span>
-          </div>
-          <div class="text-white-50 small">
-            الدفع نقدًا عند استلام الطلب مباشرة من مندوب التوصيل بدون أي بطاقات ائتمانية.
-          </div>
-        </div>
-
-        <div class="small text-white-50">
-          <i class="bi bi-clock-history text-brand-yellow ms-1"></i>
-          يومياً من <strong>11:00 صباحاً</strong> حتى <strong>3:00 فجراً</strong>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- Bottom Prototype Note -->
-  <div class="container pt-3">
-    <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 small text-white-50">
-      <div>
-        جميع الحقوق محفوظة &copy; 2026 لمطعم <strong>MR. CREPE (مستر كريب)</strong>.
-      </div>
-      <div class="badge bg-black text-brand-yellow border border-dark py-2 px-3 fw-semibold">
-        <i class="bi bi-laptop ms-1"></i> نموذج عرض تجريبي للعميل (Client Prototype)
-      </div>
-    </div>
-  </div>
-
 </footer>
